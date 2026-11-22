@@ -9,3 +9,4 @@ frontend/dist/
 data/*.db
 data/reports/*
 !data/reports/.gitkeep
+.taste-skill/
