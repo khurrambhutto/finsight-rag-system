@@ -21,8 +21,8 @@ def connect():
     return connection
 
 
-@asynccontextmanager
-async def lifespan(app: FastAPI):
+def init_db():
+    """Create the data folders and tables; safe to call more than once."""
     REPORTS.mkdir(parents=True, exist_ok=True)
     with connect() as db:
         db.execute("""CREATE TABLE IF NOT EXISTS documents (
@@ -37,12 +37,18 @@ async def lifespan(app: FastAPI):
             section TEXT, content_type TEXT NOT NULL, text TEXT NOT NULL, position INTEGER NOT NULL,
             FOREIGN KEY(document_id) REFERENCES documents(id)
         )""")
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    init_db()
+    with connect() as db:
         db.execute("UPDATE documents SET status = 'failed', error = 'Processing was interrupted. Try again.' WHERE status = 'processing'")
     yield
 
 
 app = FastAPI(title="FinSight AI", lifespan=lifespan)
-app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"], allow_methods=["GET", "POST"], allow_headers=["*"])
+app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"], allow_methods=["GET", "POST", "PUT"], allow_headers=["*"])
 
 
 @app.get("/documents")
@@ -126,3 +132,5 @@ from app.api.questions import router as questions_router
 app.include_router(questions_router)
 from app.api.models import router as models_router
 app.include_router(models_router)
+from app.api.evaluations import router as evaluations_router
+app.include_router(evaluations_router)

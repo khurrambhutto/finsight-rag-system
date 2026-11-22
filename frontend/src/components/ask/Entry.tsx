@@ -1,6 +1,7 @@
 import type { Entry as EntryData } from '../../types';
 import { reportName } from '../../lib/format';
 import { CopyButton } from '../common/CopyButton';
+import { CalculationBlock } from './CalculationBlock';
 import { Tick } from '../common/Tick';
 import { IconPanel } from '../common/Icons';
 
@@ -34,6 +35,8 @@ export function Entry({ entry, focused, activeCitation, onFocus, onCitation, onO
           <div className="entry-answer">
             {entry.answer?.split(/\n{2,}/).map((paragraph, index) => <p key={index}>{paragraph}</p>)}
           </div>
+
+          {entry.calculation && <CalculationBlock calculation={entry.calculation} documentId={entry.report.id} />}
 
           {entry.citations.length > 0 && (
             <ul className="ticks" aria-label="Cited pages">

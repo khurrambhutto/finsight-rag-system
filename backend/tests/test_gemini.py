@@ -71,11 +71,22 @@ class GeminiTests(unittest.TestCase):
         for status in [400, 403, 429]:
             error = urllib.error.HTTPError('https://generativelanguage.googleapis.com', status, 'Failure', {},
                                           io.BytesIO(b'sensitive provider content'))
-            with self.subTest(status=status), patch('urllib.request.urlopen', side_effect=error):
+            with self.subTest(status=status), patch('urllib.request.urlopen', side_effect=error), \
+                    patch('app.generation.gemini.RETRY_DELAYS', ()):
                 with self.assertRaises(GenerationError) as raised:
                     answer('Revenue?', [{'page': 1, 'text': 'Evidence'}], GeminiConfig(api_key='test-key'))
             self.assertNotIn('sensitive', str(raised.exception))
             self.assertEqual(raised.exception.status_code, 429 if status == 429 else 502)
+
+    def test_overload_is_retried_then_answered(self):
+        overloaded = urllib.error.HTTPError('https://generativelanguage.googleapis.com', 503, 'Busy', {}, io.BytesIO(b''))
+        raw = completion([{'text': '{"answer":"245,122 million","citations":[1]}'}])
+        with patch('urllib.request.urlopen', side_effect=[overloaded, response(raw)]) as transport, \
+                patch('app.generation.gemini.time.sleep') as sleep:
+            result = answer('Revenue?', [{'page': 35, 'text': 'Revenue was 245,122 million.'}], GeminiConfig(api_key='test-key'))
+        self.assertEqual(result.text, '245,122 million')
+        self.assertEqual(transport.call_count, 2)
+        sleep.assert_called_once()
 
 
 if __name__ == '__main__':

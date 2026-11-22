@@ -1,6 +1,7 @@
 """Direct Gemini API transport, with credentials passed only in headers."""
 import json
 import os
+import time
 import urllib.error
 import urllib.request
 
@@ -10,6 +11,8 @@ from app.generation.config import GEMINI_MODEL, GeminiConfig, GenerationError
 
 API_URL = 'https://generativelanguage.googleapis.com/v1beta/models'
 MODELS = [
+    {'id': 'gemini-3.5-flash', 'name': 'Gemini 3.5 Flash'},
+    {'id': 'gemini-flash-latest', 'name': 'Gemini Flash (latest)'},
     {'id': GEMINI_MODEL, 'name': 'Gemini 3.5 Flash-Lite'},
     {'id': 'gemini-3.8-flash', 'name': 'Gemini 3.8 Flash'},
 ]
@@ -47,18 +50,37 @@ def api_key(config: GeminiConfig):
     return key
 
 
-def complete(prompt: str, config: GeminiConfig):
-    schema = {'type': 'object', 'properties': {'answer': {'type': 'string'},
+RETRY_STATUS = {429, 500, 502, 503, 504}
+RETRY_DELAYS = (2, 6, 15)
+
+
+def send(request):
+    """POST the request, retrying briefly when Gemini is overloaded or rate limited."""
+    for delay in (*RETRY_DELAYS, None):
+        try:
+            with urllib.request.urlopen(request, timeout=120) as response:
+                return json.load(response)
+        except urllib.error.HTTPError as exc:
+            if delay is None or exc.code not in RETRY_STATUS:
+                raise
+            exc.close()
+            time.sleep(delay)
+
+
+ANSWER_SCHEMA = {'type': 'object', 'properties': {'answer': {'type': 'string'},
               'citations': {'type': 'array', 'items': {'type': 'integer'}}},
               'required': ['answer', 'citations']}
+
+
+def complete(prompt: str, config: GeminiConfig, schema: dict | None = None):
+    schema = schema or ANSWER_SCHEMA
     body = {'contents': [{'role': 'user', 'parts': [{'text': prompt}]}],
             'generationConfig': {'responseFormat': {'text': {'mimeType': 'APPLICATION_JSON', 'schema': schema}},
                                  'maxOutputTokens': 4096}}
     request = urllib.request.Request(f'{API_URL}/{config.model}:generateContent', data=json.dumps(body).encode(),
         headers={'x-goog-api-key': api_key(config), 'Content-Type': 'application/json'})
     try:
-        with urllib.request.urlopen(request, timeout=120) as response:
-            completion = Completion.model_validate(json.load(response))
+        completion = Completion.model_validate(send(request))
         if not completion.candidates:
             raise GenerationError('Gemini returned no answer. The request may have been blocked. Try rephrasing it.', 502)
         candidate = completion.candidates[0]

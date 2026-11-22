@@ -7,13 +7,59 @@ import threading
 import uuid
 from functools import lru_cache
 
+from dataclasses import dataclass, field
+
 from qdrant_client import QdrantClient, models
 from sentence_transformers import SentenceTransformer
 from app.retrieval.context import select_passages
+from app.retrieval.keyword import BM25
+from app.retrieval.reranker import MODEL_NAME as RERANKER_NAME, rerank
 
 MODEL_NAME = os.getenv('FINSIGHT_EMBEDDING_MODEL', 'sentence-transformers/all-MiniLM-L6-v2')
 COLLECTION = 'finsight_' + hashlib.sha256(MODEL_NAME.encode()).hexdigest()[:16]
 LOCK = threading.Lock()
+MODES = ('dense', 'hybrid', 'hybrid_rerank')
+DEFAULT_MODE = os.getenv('FINSIGHT_RETRIEVAL', 'dense')
+CANDIDATES = 80      # segments taken from each ranker
+RRF_K = 60           # reciprocal rank fusion constant
+RERANK_TOP = 30      # fused candidates the cross-encoder rescores
+
+
+@dataclass
+class Hit:
+    """A ranked search segment, shaped like a Qdrant point so context selection treats both alike."""
+    payload: dict
+    score: float = 0.0
+    sources: list = field(default_factory=list)
+
+
+def segment_key(payload):
+    return (payload['chunk_id'], payload['text'])
+
+
+def fuse(*rankings):
+    """Reciprocal rank fusion: a segment ranked high by either method rises, no score calibration needed."""
+    fused = {}
+    for name, hits in rankings:
+        for rank, hit in enumerate(hits):
+            key = segment_key(hit.payload)
+            entry = fused.setdefault(key, Hit(hit.payload))
+            entry.score += 1 / (RRF_K + rank + 1)
+            entry.sources.append(name)
+    return sorted(fused.values(), key=lambda hit: -hit.score)
+
+
+def keyword_hits(entries, question):
+    index = BM25([f"{chunk['section'] or ''} {embedding_text(text)}" for chunk, text in entries])
+    return [Hit({'chunk_id': entries[i][0]['id'], 'text': entries[i][1]}, score) for i, score in index.top(question, CANDIDATES)]
+
+
+def rerank_hits(question, hits):
+    top = hits[:RERANK_TOP]
+    scores = rerank(question, [embedding_text(hit.payload['text']) for hit in top])
+    for hit, score in zip(top, scores):
+        hit.score = score
+    return sorted(top, key=lambda hit: -hit.score) + hits[RERANK_TOP:]
 
 
 @lru_cache(maxsize=1)
@@ -46,7 +92,10 @@ def embedding_text(text):
     return ' '.join(' '.join(line.replace('|', ' ').split()) for line in lines)
 
 
-def search(document, chunks, question, limit=8):
+def search(document, chunks, question, limit=8, mode=None):
+    mode = mode or DEFAULT_MODE
+    if mode not in MODES:
+        raise ValueError(f'Unknown retrieval mode: {mode}')
     if not chunks:
         return []
     signature = hashlib.sha256(('table-rows-v3' + json.dumps(chunks, sort_keys=True, ensure_ascii=False)).encode()).hexdigest()
@@ -70,5 +119,12 @@ def search(document, chunks, question, limit=8):
                     for offset, ((chunk, text), vector) in enumerate(zip(batch, vectors))]
                 store.upsert(COLLECTION, points=points, wait=True)
         query = model.encode(question, normalize_embeddings=True).tolist()
-        hits = store.query_points(COLLECTION, query=query, query_filter=condition, limit=80, with_payload=True).points
-        return select_passages(document, chunks, hits, question, limit)
+        dense = [Hit(point.payload, point.score) for point in
+                 store.query_points(COLLECTION, query=query, query_filter=condition, limit=CANDIDATES, with_payload=True).points]
+    if mode == 'dense':
+        hits = dense
+    else:
+        hits = fuse(('dense', dense), ('keyword', keyword_hits(entries, question)))
+        if mode == 'hybrid_rerank':
+            hits = rerank_hits(question, hits)
+    return select_passages(document, chunks, hits, question, limit)

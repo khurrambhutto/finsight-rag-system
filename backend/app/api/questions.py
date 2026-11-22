@@ -1,4 +1,6 @@
 from fastapi import APIRouter, HTTPException
+from typing import Literal
+
 from pydantic import BaseModel, Field, field_validator
 from app.main import connect
 from app.generation.config import GenerationConfig, GenerationError, GeminiConfig, OllamaConfig, OpenRouterConfig, ollama_model
@@ -10,6 +12,7 @@ class QuestionRequest(BaseModel):
     question: str = Field(min_length=1, max_length=2000)
     document_id: str
     generation: GenerationConfig = Field(default_factory=OllamaConfig)
+    retrieval_mode: Literal['dense', 'hybrid', 'hybrid_rerank'] | None = None
 
     @field_validator('question')
     @classmethod
@@ -41,10 +44,11 @@ def ask(request: QuestionRequest):
     try:
         from app.retrieval.search import search
         from app.generation.llm import answer, GeneratedAnswer, INSUFFICIENT
-        passages = search(dict(document), chunks, request.question)
+        passages = search(dict(document), chunks, request.question, mode=request.retrieval_mode)
         model = ollama_model() if isinstance(request.generation, OllamaConfig) else request.generation.model
         result = answer(request.question, passages, request.generation, document=dict(document)) if passages else GeneratedAnswer(INSUFFICIENT, [], model)
-        return {'answer': result.text, 'citations': result.citations, 'retrieved_passages': passages, 'model': result.model}
+        return {'answer': result.text, 'citations': result.citations, 'retrieved_passages': passages, 'model': result.model,
+                'calculation': result.calculation}
     except GenerationError as exc:
         raise HTTPException(exc.status_code, str(exc)) from None
     except Exception as exc:

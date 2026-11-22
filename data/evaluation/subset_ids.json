@@ -1,0 +1,179 @@
+{
+  "source": "patronus-ai/financebench data/financebench_open_source.jsonl",
+  "licence": "None stated (repo has no LICENSE file; GitHub licence field is null; README has no licence section)",
+  "note": "Question ids only. Run `python -m app.evaluation prepare` to download the questions and PDFs from the FinanceBench repository.",
+  "documents": [
+    {
+      "doc_name": "BESTBUY_2023_10K",
+      "company": "Best Buy",
+      "year": 2023,
+      "pages": 75,
+      "doc_link": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000764478/a7d1c855-4d22-48e4-9d17-b5f5af923dbe.pdf"
+    },
+    {
+      "doc_name": "BESTBUY_2024Q2_10Q",
+      "company": "Best Buy",
+      "year": 2024,
+      "pages": 30,
+      "doc_link": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000764478/5e179976-086d-4c3c-af0c-85fda4b35b9d.pdf"
+    },
+    {
+      "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+      "company": "Ulta Beauty",
+      "year": 2023,
+      "pages": 9,
+      "doc_link": "https://d1io3yog0oux5.cloudfront.net/_237c8bef5f763d3c6c3a0d12f008caba/ulta/news/2023-03-09_Ulta_Beauty_Announces_Fourth_Quarter_Fiscal_2022_164.pdf"
+    },
+    {
+      "doc_name": "AMCOR_2023Q4_EARNINGS",
+      "company": "Amcor",
+      "year": 2023,
+      "pages": 14,
+      "doc_link": "https://assets.ctfassets.net/f7tuyt85vtoa/lkZ2DcdUS4nrhXzLdqCIw/4de2a47a58532c829039cfa972c7ad78/Amcor_FY23_-_Press_Release_FINAL.pdf"
+    },
+    {
+      "doc_name": "ADOBE_2022_10K",
+      "company": "Adobe",
+      "year": 2022,
+      "pages": 99,
+      "doc_link": "https://www.adobe.com/pdf-page.html?pdfTarget=aHR0cHM6Ly93d3cuYWRvYmUuY29tL2NvbnRlbnQvZGFtL2NjL2VuL2ludmVzdG9yLXJlbGF0aW9ucy9wZGZzL0FEQkUtMTBLLUZZMjItRklOQUwucGRm"
+    },
+    {
+      "doc_name": "3M_2023Q2_10Q",
+      "company": "3M",
+      "year": 2023,
+      "pages": 92,
+      "doc_link": "https://investors.3m.com/financials/sec-filings/content/0000066740-23-000058/0000066740-23-000058.pdf"
+    },
+    {
+      "doc_name": "AMAZON_2019_10K",
+      "company": "Amazon",
+      "year": 2019,
+      "pages": 83,
+      "doc_link": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001018724/4d39f579-19d8-4119-b087-ee618abf82d6.pdf"
+    },
+    {
+      "doc_name": "COSTCO_2021_10K",
+      "company": "Costco",
+      "year": 2021,
+      "pages": 76,
+      "doc_link": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000909832/534964a5-44c9-47b3-b3c0-7620830fad6c.pdf"
+    },
+    {
+      "doc_name": "NETFLIX_2017_10K",
+      "company": "Netflix",
+      "year": 2017,
+      "pages": 73,
+      "doc_link": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001065280/105c44c4-a362-4ed5-b606-78f512ff277c.pdf"
+    },
+    {
+      "doc_name": "NIKE_2021_10K",
+      "company": "Nike",
+      "year": 2021,
+      "pages": 109,
+      "doc_link": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000320187/702c5a98-3399-4049-aa9b-a159dd44826c.pdf"
+    }
+  ],
+  "questions": [
+    {
+      "id": "financebench_id_01275",
+      "split": "test",
+      "doc_name": "BESTBUY_2023_10K"
+    },
+    {
+      "id": "financebench_id_00685",
+      "split": "test",
+      "doc_name": "BESTBUY_2023_10K"
+    },
+    {
+      "id": "financebench_id_01077",
+      "split": "test",
+      "doc_name": "BESTBUY_2023_10K"
+    },
+    {
+      "id": "financebench_id_00288",
+      "split": "dev",
+      "doc_name": "BESTBUY_2024Q2_10Q"
+    },
+    {
+      "id": "financebench_id_00460",
+      "split": "dev",
+      "doc_name": "BESTBUY_2024Q2_10Q"
+    },
+    {
+      "id": "financebench_id_01902",
+      "split": "dev",
+      "doc_name": "BESTBUY_2024Q2_10Q"
+    },
+    {
+      "id": "financebench_id_00605",
+      "split": "dev",
+      "doc_name": "ULTABEAUTY_2023Q4_EARNINGS"
+    },
+    {
+      "id": "financebench_id_00601",
+      "split": "dev",
+      "doc_name": "ULTABEAUTY_2023Q4_EARNINGS"
+    },
+    {
+      "id": "financebench_id_00606",
+      "split": "dev",
+      "doc_name": "ULTABEAUTY_2023Q4_EARNINGS"
+    },
+    {
+      "id": "financebench_id_01928",
+      "split": "test",
+      "doc_name": "AMCOR_2023Q4_EARNINGS"
+    },
+    {
+      "id": "financebench_id_01930",
+      "split": "test",
+      "doc_name": "AMCOR_2023Q4_EARNINGS"
+    },
+    {
+      "id": "financebench_id_00438",
+      "split": "dev",
+      "doc_name": "ADOBE_2022_10K"
+    },
+    {
+      "id": "financebench_id_00591",
+      "split": "dev",
+      "doc_name": "ADOBE_2022_10K"
+    },
+    {
+      "id": "financebench_id_00807",
+      "split": "dev",
+      "doc_name": "3M_2023Q2_10Q"
+    },
+    {
+      "id": "financebench_id_00941",
+      "split": "dev",
+      "doc_name": "3M_2023Q2_10Q"
+    },
+    {
+      "id": "financebench_id_01858",
+      "split": "dev",
+      "doc_name": "3M_2023Q2_10Q"
+    },
+    {
+      "id": "financebench_id_08286",
+      "split": "dev",
+      "doc_name": "AMAZON_2019_10K"
+    },
+    {
+      "id": "financebench_id_04209",
+      "split": "dev",
+      "doc_name": "COSTCO_2021_10K"
+    },
+    {
+      "id": "financebench_id_03282",
+      "split": "dev",
+      "doc_name": "NETFLIX_2017_10K"
+    },
+    {
+      "id": "financebench_id_04080",
+      "split": "test",
+      "doc_name": "NIKE_2021_10K"
+    }
+  ]
+}

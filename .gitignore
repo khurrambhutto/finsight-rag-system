@@ -10,3 +10,7 @@ data/*.db
 data/reports/*
 !data/reports/.gitkeep
 .taste-skill/
+# FinanceBench downloads (no licence stated upstream): rebuild with `python -m app.evaluation prepare`
+data/evaluation/pdfs/
+data/evaluation/*.jsonl
+data/evaluation/subset.json

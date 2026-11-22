@@ -27,6 +27,9 @@ export function TopBar({ page, onNavigate, reportCount, generation, onOpenSettin
           Reports
           {reportCount > 0 && <span className="nav-count">{reportCount}</span>}
         </button>
+        <button type="button" className="nav-link" aria-current={page === 'evaluation' ? 'page' : undefined} onClick={() => onNavigate('evaluation')}>
+          Evaluation
+        </button>
       </nav>
 
       <button type="button" className="model-button" onClick={onOpenSettings} aria-label={`Answer model: ${modelLabel(generation)}. Change`}>

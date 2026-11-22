@@ -5,6 +5,7 @@ import { useReports } from './hooks/useReports';
 import { TopBar } from './components/shell/TopBar';
 import { AskView } from './components/ask/AskView';
 import { ReportsView } from './components/reports/ReportsView';
+import { EvaluationView } from './components/evaluation/EvaluationView';
 import { SettingsDialog } from './components/settings/SettingsDialog';
 
 export function App() {
@@ -31,6 +32,8 @@ export function App() {
         {page === 'ask' ? (
           <AskView reports={reports} report={report} onSelectReport={selectReport} generation={generation}
             entries={entries} setEntries={setEntries} onGoToReports={() => setPage('reports')} />
+        ) : page === 'evaluation' ? (
+          <EvaluationView />
         ) : (
           <ReportsView reports={reports} loading={loading} error={error} onRetry={() => void refresh()}
             onUploaded={add} onAsk={askReport} />

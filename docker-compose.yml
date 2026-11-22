@@ -5,12 +5,34 @@ services:
       - "127.0.0.1:6333:6333"
     volumes:
       - qdrant_data:/qdrant/storage
+  # Off by default. Start it with `docker compose --profile ollama up -d`.
   ollama:
     image: ollama/ollama:0.40.12
+    profiles: ["ollama"]
     ports:
       - "127.0.0.1:11434:11434"
     volumes:
       - ollama_data:/root/.ollama
+  backend:
+    build: ./backend
+    env_file:
+      - path: ./.env
+        required: false
+    environment:
+      QDRANT_URL: http://qdrant:6333
+      OLLAMA_URL: http://ollama:11434
+    volumes:
+      - ./data:/data
+      - hf_cache:/root/.cache
+    depends_on:
+      - qdrant
+  frontend:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:8080:80"
+    depends_on:
+      - backend
 volumes:
   qdrant_data:
   ollama_data:
+  hf_cache:

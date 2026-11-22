@@ -53,7 +53,7 @@ export function AskView({ reports, report, onSelectReport, generation, entries, 
     try {
       const result = await askQuestion({ question, documentId: report.id, generation });
       setEntries(previous => previous.map(entry => entry.id === id
-        ? { ...entry, state: 'done', answer: result.answer, citations: result.citations, retrieved: result.retrieved_passages, model: result.model }
+        ? { ...entry, state: 'done', answer: result.answer, citations: result.citations, retrieved: result.retrieved_passages, model: result.model, calculation: result.calculation }
         : entry));
       setFocusedId(id);
       setPinned(null);

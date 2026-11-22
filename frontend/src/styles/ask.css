@@ -131,3 +131,19 @@
 .evidence { display: grid; gap: 1rem; }
 .evidence-empty { color: var(--muted); font-size: 0.9375rem; }
 .evidence-list { display: grid; }
+
+/* ---- Calculation: figures in a ledger, the result ruled off below ---- */
+.calc { margin-top: 1rem; max-width: 34rem; border: 1px solid var(--rule-strong); border-radius: 10px; background: var(--sheet); font-size: 0.9375rem; }
+.calc-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1rem; padding: 0.6rem 0.9rem; border-bottom: 1px solid var(--rule); font-weight: 600; }
+.calc-formula { font-family: var(--font-fixed); font-size: var(--step--1); font-weight: 400; color: var(--muted); }
+.calc-inputs { padding: 0.2rem 0.9rem 0.5rem; }
+.calc-row { display: flex; justify-content: space-between; gap: 1rem; padding: 0.45rem 0; border-bottom: 1px solid var(--rule); }
+.calc-row dt { display: flex; gap: 0.6rem; color: var(--ink-soft); min-width: 0; }
+.calc-row dd { margin: 0; display: flex; gap: 0.75rem; align-items: baseline; text-align: right; white-space: nowrap; }
+.calc-letter { font-family: var(--font-fixed); color: var(--muted); }
+.calc-page { font-size: var(--step--1); font-weight: 600; color: var(--pencil); text-decoration: none; }
+.calc-page:hover { text-decoration: underline; text-underline-offset: 3px; }
+/* The result is ruled off with a double line, as a ledger total is */
+.calc-result { border-bottom: 0; border-top: 3px double var(--ink); margin-top: -1px; font-weight: 700; }
+.calc-result dt { color: var(--ink); }
+.calc-error { padding: 0.6rem 0.9rem; color: var(--bad); background: var(--bad-wash); border-color: transparent; }

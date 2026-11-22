@@ -17,5 +17,5 @@ export default defineConfig({
       },
     },
   },
-  server: { proxy: { '/documents': api, '/questions': api, '/models': api } },
+  server: { proxy: { '/documents': api, '/questions': api, '/models': api, '/evaluations': api } },
 });
