@@ -5,7 +5,9 @@ import re
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 
-from app.evaluation.runner import RUNS
+from app.main import DATA
+
+RUNS = DATA / 'evaluation' / 'runs'
 
 router = APIRouter()
 RUN_ID = re.compile(r'^[A-Za-z0-9_.-]+$')
