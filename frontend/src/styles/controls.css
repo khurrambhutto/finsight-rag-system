@@ -1,0 +1,73 @@
+.primary-button, .secondary-button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  min-height: 2.5rem; padding: 0 1.1rem; border-radius: 8px;
+  font-weight: 600; font-size: 0.9375rem; white-space: nowrap;
+  transition: background-color 120ms, border-color 120ms;
+}
+.primary-button { background: var(--pencil); color: #fff; }
+.primary-button:hover:not(:disabled) { background: var(--pencil-deep); }
+.secondary-button { background: var(--sheet); border: 1px solid var(--rule-strong); }
+.secondary-button:hover:not(:disabled) { border-color: var(--ink-soft); }
+.primary-button:disabled, .secondary-button:disabled { opacity: 0.45; }
+
+.ghost-button, .text-button {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  font-size: var(--step--1); font-weight: 500; color: var(--muted);
+  border-radius: 6px; text-decoration: none;
+}
+.ghost-button { min-height: 2rem; padding: 0 0.5rem; }
+.ghost-button:hover:not(:disabled) { color: var(--ink); background: rgb(29 43 38 / 0.06); }
+.ghost-button:disabled { opacity: 0.4; }
+.text-button { color: var(--pencil); padding: 0.25rem 0.15rem; }
+.text-button:hover { color: var(--pencil-deep); text-decoration: underline; text-underline-offset: 3px; }
+
+.icon-button {
+  display: inline-grid; place-items: center; width: 2.25rem; height: 2.25rem; flex: none;
+  border-radius: 8px; color: var(--muted);
+}
+.icon-button:hover { color: var(--ink); background: rgb(29 43 38 / 0.06); }
+
+/* Segmented control */
+.segmented { display: inline-flex; justify-self: start; max-width: 100%; overflow-x: auto; padding: 3px; gap: 2px; border-radius: 9px; background: rgb(29 43 38 / 0.07); }
+.segmented-option {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.3rem 0.75rem; border-radius: 7px; font-size: var(--step--1); font-weight: 500; color: var(--muted);
+}
+.segmented-option:hover { color: var(--ink); }
+.segmented-option[aria-checked='true'] { background: var(--sheet); color: var(--ink); box-shadow: 0 1px 2px rgb(29 43 38 / 0.14); }
+.segmented-count { color: var(--muted); font-weight: 400; }
+
+/* Forms */
+.form { display: grid; gap: 1.25rem; }
+.field { display: grid; gap: 0.4rem; font-size: var(--step--1); font-weight: 600; }
+.field-label-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.field-label-row .muted, .field-label-row .text-button { font-weight: 500; }
+.field input, .field select {
+  width: 100%; min-height: 2.6rem; padding: 0 0.75rem;
+  font-size: var(--step-0); font-weight: 400;
+  background: #fff; border: 1px solid var(--rule-strong); border-radius: 8px;
+}
+.field input:focus-visible, .field select:focus-visible { outline: none; border-color: var(--pencil); box-shadow: 0 0 0 3px var(--pencil-wash); }
+.field-row { display: grid; grid-template-columns: 1fr 7rem; gap: 0.75rem; }
+.form-error { color: var(--bad); background: var(--bad-wash); padding: 0.6rem 0.8rem; border-radius: 8px; font-size: var(--step--1); }
+.form-actions { display: flex; justify-content: flex-end; gap: 0.5rem; padding-top: 0.25rem; }
+
+/* Search box */
+.search { position: relative; display: flex; align-items: center; flex: 1; min-width: 12rem; color: var(--muted); }
+.search svg { position: absolute; left: 0.7rem; pointer-events: none; }
+.search input {
+  width: 100%; min-height: 2.25rem; padding: 0 0.75rem 0 2.1rem; color: var(--ink);
+  background: #fff; border: 1px solid var(--rule-strong); border-radius: 8px; font-size: 0.9375rem;
+}
+.search input:focus-visible { outline: none; border-color: var(--pencil); box-shadow: 0 0 0 3px var(--pencil-wash); }
+
+/* Report status */
+.status { display: inline-flex; align-items: center; gap: 0.4rem; font-size: var(--step--1); font-weight: 500; white-space: nowrap; }
+.status-dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: currentColor; }
+.status-ready { color: var(--ok); }
+.status-processing { color: var(--warn); }
+.status-processing .status-dot { animation: pulse 1.4s ease-in-out infinite; }
+.status-pending { color: var(--muted); }
+.status-pending .status-dot { background: none; border: 1.5px solid currentColor; }
+.status-failed { color: var(--bad); }
+@keyframes pulse { 50% { opacity: 0.25; } }

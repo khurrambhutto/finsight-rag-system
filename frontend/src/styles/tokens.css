@@ -1,0 +1,35 @@
+/* FinSight: ledger paper, ink, and the auditor's blue pencil. */
+:root {
+  --paper: #eef1ec;        /* cool ledger stock, the page */
+  --sheet: #fbfcfa;        /* raised writing surface */
+  --ink: #1d2b26;          /* green-black ledger ink */
+  --ink-soft: #3c4a44;
+  --muted: #5b6862;
+  --rule: #d3dbd4;         /* ledger ruling */
+  --rule-strong: #b7c3ba;
+
+  --pencil: #2643c4;       /* the tick: citations, focus, primary action */
+  --pencil-deep: #1b3196;
+  --pencil-wash: #e3e8f8;
+
+  --ok: #1f7a4a;
+  --warn: #9a6200;
+  --bad: #b3261e;
+  --bad-wash: #f8e5e3;
+
+  --font-ui: 'Instrument Sans Variable', 'Instrument Sans', system-ui, sans-serif;
+  --font-read: 'Source Serif 4 Variable', 'Source Serif 4', Georgia, serif;
+  --font-fixed: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  /* Type scale on a 1.25 ratio from a 16px base */
+  --step--1: 0.8125rem;
+  --step-0: 1rem;
+  --step-1: 1.25rem;
+  --step-2: 1.5625rem;
+  --step-3: 1.9375rem;
+  --step-5: clamp(3rem, 8vw, 5.5rem);
+
+  --topbar: 3.5rem;
+  --margin-width: 27rem;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}

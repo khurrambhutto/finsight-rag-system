@@ -1,0 +1,51 @@
+.reports { width: min(100% - 2 * clamp(1rem, 4vw, 3rem), 72rem); margin: 0 auto; padding: clamp(1.5rem, 5vh, 3rem) 0 4rem; }
+
+.page-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
+.page-header h1 { font-size: var(--step-3); letter-spacing: -0.025em; font-stretch: 85%; font-weight: 700; }
+
+.page-note { display: grid; gap: 1rem; justify-items: start; padding: 2rem 0; }
+
+.drop-slot {
+  width: 100%; min-height: 16rem; display: grid; place-content: center; justify-items: center; gap: 0.75rem;
+  border: 1.5px dashed var(--rule-strong); border-radius: 14px; color: var(--muted); font-weight: 500;
+  transition: border-color 120ms, color 120ms;
+}
+.drop-slot:hover { border-color: var(--pencil); color: var(--pencil); }
+
+/* Ledger table */
+.ledger-scroll { overflow-x: auto; border-top: 2px solid var(--ink); }
+.ledger { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
+.ledger th, .ledger td { padding: 0.8rem 0.75rem; text-align: left; vertical-align: middle; border-bottom: 1px solid var(--rule); }
+.ledger th:first-child, .ledger td:first-child { padding-left: 0; }
+.ledger thead th { font-size: var(--step--1); font-weight: 500; color: var(--muted); padding-block: 0.6rem; border-bottom-color: var(--rule-strong); }
+.ledger .numeric { text-align: right; }
+.ledger tbody tr:hover { background: rgb(251 252 250 / 0.7); }
+
+.row-title { font-weight: 600; text-align: left; }
+.row-title:hover { color: var(--pencil); text-decoration: underline; text-underline-offset: 3px; }
+.file-cell { max-width: 18rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); }
+.row-error { display: block; max-width: 18rem; margin-top: 0.15rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--step--1); color: var(--bad); }
+.ledger .row-actions { text-align: right; white-space: nowrap; }
+.ledger td.row-actions { padding-right: 0; }
+.row-actions .text-button { margin-left: 0.6rem; font-size: 0.875rem; }
+.row-actions .icon-button { vertical-align: middle; margin-left: 0.2rem; }
+
+@media (max-width: 760px) {
+  .hide-narrow { display: none; }
+}
+
+/* Whole-window drop target */
+.drop-overlay {
+  position: fixed; inset: 0.75rem; z-index: 50; display: grid; place-items: center; pointer-events: none;
+  border: 2px dashed var(--pencil); border-radius: 18px; background: rgb(227 232 248 / 0.85);
+  font-size: var(--step-2); font-weight: 600; color: var(--pencil);
+  animation: fade-in 120ms ease-out;
+}
+@keyframes fade-in { from { opacity: 0; } }
+
+/* Passages sheet */
+.passages { display: grid; gap: 1rem; }
+.passages-status { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
+.passages-filters { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; position: sticky; top: 0; z-index: 1; padding: 0.5rem 0; background: var(--sheet); }
+.sheet-actions { display: flex; align-items: center; gap: 0.4rem; margin-left: auto; }
+.sheet-actions .primary-button, .sheet-actions .secondary-button { min-height: 2.1rem; padding: 0 0.85rem; }
