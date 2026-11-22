@@ -13,7 +13,7 @@ from app.generation.llm import INSUFFICIENT, answer
 RUNS = EVALUATION / 'runs'
 
 
-def run_question(question, model: str, retrieval: str, calculator: bool = False):
+def run_question(question, model: str, retrieval: str, calculator: bool = False, judge_model: str | None = None):
     from app.retrieval.search import search
     document, chunks = load_document(question['doc_name'])
     started = time.perf_counter()
@@ -49,8 +49,8 @@ def run_question(question, model: str, retrieval: str, calculator: bool = False)
         result.update(answer_correct=metrics.numbers_match(question['answer'], text), judged_by='rule',
                       judge_reason='Figures compared after unit conversion, within 1%.')
     else:
-        correct, reason = judge(question['question'], question['answer'], text, model)
-        result.update(answer_correct=correct, judged_by=f'automated judge ({model})', judge_reason=reason)
+        correct, reason = judge(question['question'], question['answer'], text, judge_model or model)
+        result.update(answer_correct=correct, judged_by=f'automated judge ({judge_model or model})', judge_reason=reason)
     return result
 
 
@@ -73,7 +73,7 @@ def summarise(results):
     }
 
 
-def run(split: str, model: str, retrieval: str, pause: float = 4.0, calculator: bool = False, log=print):
+def run(split: str, model: str, retrieval: str, pause: float = 4.0, calculator: bool = False, judge_model: str | None = None, log=print):
     from app.retrieval.search import MODEL_NAME, RERANKER_NAME
     subset = load_subset()
     questions = [q for q in subset['questions'] if split == 'all' or q['split'] == split]
@@ -82,14 +82,17 @@ def run(split: str, model: str, retrieval: str, pause: float = 4.0, calculator: 
     config = {'run_id': run_id, 'created_at': datetime.now(timezone.utc).isoformat(), 'split': split,
               'question_ids': [q['id'] for q in questions], 'retrieval': retrieval,
               'embedding_model': MODEL_NAME, 'reranker': RERANKER_NAME if 'rerank' in retrieval else None,
-              'answer_model': f'gemini/{model}', 'calculator': calculator, 'judge_model': f'gemini/{model}', 'source': subset['source']}
+              'answer_model': f'gemini/{model}', 'calculator': calculator, 'judge_model': f'gemini/{judge_model or model}', 'source': subset['source']}
     results = []
     for index, question in enumerate(questions, 1):
-        result = run_question(question, model, retrieval, calculator)
+        result = run_question(question, model, retrieval, calculator, judge_model)
         results.append(result)
         mark = 'ok' if result['answer_correct'] else ('error' if result['error'] else 'wrong')
         log(f"[{index}/{len(questions)}] {question['id']} {mark} evidence={result['evidence_retrieved']} "
             f"cited={result['citation_supported']} {result['latency_seconds']}s")
+        recent = results[-2:]
+        if len(recent) == 2 and all(r['error'] and 'quota' in r['error'] for r in recent):
+            raise SystemExit('Stopped: Gemini quota is used up. Nothing was saved; run again when the quota resets.')
         if index < len(questions):
             time.sleep(pause)
     config['served_models'] = sorted({r['served_model'] for r in results if r.get('served_model')})

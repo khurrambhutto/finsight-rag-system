@@ -9,11 +9,12 @@ function runLabel(run: RunSummary) {
   return `${RETRIEVAL_LABELS[run.config.retrieval] ?? run.config.retrieval}${run.config.calculator ? ' + calculator' : ''}, ${run.config.split}, ${date}`;
 }
 
-/** Latest run per retrieval setup on the selected run's split, so the chart compares like with like. */
+/** Latest run per retrieval setup with the selected run's split, model and calculator setting, so the chart compares like with like. */
 function comparable(runs: RunSummary[], selected: RunSummary) {
   const seen = new Map<string, RunSummary>();
   for (const run of runs) {
-    if (run.config.split !== selected.config.split || Boolean(run.config.calculator) !== Boolean(selected.config.calculator)) continue;
+    if (run.config.split !== selected.config.split || run.config.answer_model !== selected.config.answer_model
+      || Boolean(run.config.calculator) !== Boolean(selected.config.calculator)) continue;
     if (!seen.has(run.config.retrieval)) seen.set(run.config.retrieval, run);
   }
   const order = ['dense', 'hybrid', 'hybrid_rerank'];
