@@ -12,6 +12,8 @@ class NumberTests(unittest.TestCase):
     def test_bare_figure_matches_report_scale(self):
         # FinanceBench writes '$11588.00' for a figure the report gives in millions.
         self.assertTrue(metrics.numbers_match('$11588.00', 'Capital expenditure was $11,588 million.'))
+        self.assertTrue(metrics.numbers_match('$5466.00', 'Total current liabilities were $5,466,312 thousand.'))
+        self.assertFalse(metrics.numbers_match('$5466.00', 'Total current liabilities were $5,466 thousand.'))
 
     def test_rounding_within_one_percent(self):
         self.assertTrue(metrics.numbers_match('3.46', 'The ratio is about 3.45.'))

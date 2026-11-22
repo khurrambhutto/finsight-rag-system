@@ -76,7 +76,7 @@ def complete(prompt: str, config: GeminiConfig, schema: dict | None = None):
     schema = schema or ANSWER_SCHEMA
     body = {'contents': [{'role': 'user', 'parts': [{'text': prompt}]}],
             'generationConfig': {'responseFormat': {'text': {'mimeType': 'APPLICATION_JSON', 'schema': schema}},
-                                 'maxOutputTokens': 4096}}
+                                 'maxOutputTokens': 4096, 'temperature': 0}}
     request = urllib.request.Request(f'{API_URL}/{config.model}:generateContent', data=json.dumps(body).encode(),
         headers={'x-goog-api-key': api_key(config), 'Content-Type': 'application/json'})
     try:

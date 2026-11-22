@@ -43,15 +43,36 @@ def run_question(question, model: str, retrieval: str, calculator: bool = False,
         'evidence_retrieved': metrics.evidence_retrieved(question['evidence_pages'], passages),
         'citation_supported': metrics.citation_supported(question['evidence_pages'], question['answer'], citations),
     })
-    if result['error'] or not text or text == INSUFFICIENT:
-        result.update(answer_correct=False, judged_by='rule', judge_reason='No answer was produced.')
-    elif metrics.is_numeric_answer(question['answer']):
-        result.update(answer_correct=metrics.numbers_match(question['answer'], text), judged_by='rule',
-                      judge_reason='Figures compared after unit conversion, within 1%.')
-    else:
-        correct, reason = judge(question['question'], question['answer'], text, judge_model or model)
-        result.update(answer_correct=correct, judged_by=f'automated judge ({judge_model or model})', judge_reason=reason)
+    result.update(score_answer(question['question'], question['answer'], text, result['error'], judge_model or model))
     return result
+
+
+def score_answer(question: str, expected: str, text: str, error: str | None, judge_model: str) -> dict:
+    """Figures are compared by rule; prose goes to the labelled automated judge."""
+    if error or not text or text == INSUFFICIENT:
+        return dict(answer_correct=False, judged_by='rule', judge_reason='No answer was produced.')
+    if metrics.is_numeric_answer(expected):
+        return dict(answer_correct=metrics.numbers_match(expected, text), judged_by='rule',
+                    judge_reason='Figures compared after unit conversion, within 1%.')
+    correct, reason = judge(question, expected, text, judge_model)
+    return dict(answer_correct=correct, judged_by=f'automated judge ({judge_model})', judge_reason=reason)
+
+
+def rescore(run_id: str, judge_model: str, log=print):
+    """Grade a saved run again with the current rules and judge, without asking the answer model again."""
+    folder = RUNS / run_id
+    output = json.loads((folder / 'results.json').read_text())
+    for result in output['results']:
+        result.update(score_answer(result['question'], result['expected_answer'], result['generated_answer'],
+                                   result['error'], judge_model))
+        log(f"{result['question_id']} correct={result['answer_correct']}")
+    output['config']['judge_model'] = f'gemini/{judge_model}'
+    output['config']['rescored_at'] = datetime.now(timezone.utc).isoformat()
+    output['summary'] = summarise(output['results'])
+    (folder / 'results.json').write_text(json.dumps(output, indent=2))
+    from app.evaluation.report import write_report
+    write_report(output, folder / 'report.md')
+    return output
 
 
 def rate(results, key):
@@ -70,6 +91,7 @@ def summarise(results):
         'median_latency_seconds': round(statistics.median(latencies), 2) if latencies else None,
         'mean_latency_seconds': round(statistics.mean(latencies), 2) if latencies else None,
         'judged_automatically': sum(1 for r in results if r['judged_by'].startswith('automated')),
+        'unjudged': sum(1 for r in results if r['answer_correct'] is None),
     }
 
 

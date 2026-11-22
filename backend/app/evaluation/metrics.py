@@ -55,8 +55,11 @@ def same_quantity(expected: Quantity, got: Quantity, tolerance: float = 0.01) ->
     if expected.percent != got.percent:
         return False
     candidates = [(expected.absolute, got.absolute)]
-    if expected.scale == 1 or got.scale == 1:
+    if got.scale == 1:
         candidates.append((expected.value, got.value))
+    if expected.scale == 1 and got.scale > 1 and not expected.percent:
+        # A bare benchmark figure such as '$5466.00' is in millions: compare the answer in millions too.
+        candidates.append((expected.value, got.absolute / 1e6))
     for want, have in candidates:
         if want == 0:
             if abs(have) < 1e-9:

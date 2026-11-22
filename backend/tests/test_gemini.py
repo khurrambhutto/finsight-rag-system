@@ -88,6 +88,14 @@ class GeminiTests(unittest.TestCase):
         self.assertEqual(transport.call_count, 2)
         sleep.assert_called_once()
 
+    def test_fenced_or_wrapped_json_is_read(self):
+        for text in ['```json\n{"answer":"245,122 million","citations":[1]}\n```',
+                     'Here is the answer: {"answer":"245,122 million","citations":[1]}']:
+            raw = completion([{'text': text}])
+            with self.subTest(text=text[:12]), patch('urllib.request.urlopen', return_value=response(raw)):
+                result = answer('Revenue?', [{'page': 35, 'text': 'Revenue was 245,122 million.'}], GeminiConfig(api_key='k'))
+            self.assertEqual(result.text, '245,122 million')
+
 
 if __name__ == '__main__':
     unittest.main()

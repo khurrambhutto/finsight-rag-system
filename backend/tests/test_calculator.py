@@ -67,10 +67,17 @@ class AnswerCalculationTests(unittest.TestCase):
         self.assertEqual(result.calculation['display'], '15.67%')
         self.assertEqual([c['page'] for c in result.citations], [35])
 
+    def test_unit_after_placeholder_is_not_doubled(self):
+        result = self.ask({'answer': 'Revenue rose by {result} million.', 'citations': [1], 'calculation': {
+            'operation': 'difference', 'inputs': [figure('Revenue 2023', '211,915'), figure('Revenue 2024', '245,122')]}})
+        self.assertTrue(result.text.startswith('Revenue rose by 33,207 million'))
+        self.assertNotIn('million million', result.text)
+
     def test_unverifiable_figure_explains_what_is_missing(self):
         result = self.ask({'answer': 'Revenue grew {result}.', 'citations': [1], 'calculation': {
             'operation': 'percent_change', 'inputs': [figure('Revenue 2023', '100'), figure('Revenue 2024', '245,122')]}})
         self.assertIn('could not verify', result.text)
+        self.assertTrue(result.text.startswith('Revenue grew an unverified figure.'))
         self.assertIn('does not appear on page 35', result.calculation['error'])
 
 

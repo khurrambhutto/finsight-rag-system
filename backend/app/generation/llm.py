@@ -1,18 +1,22 @@
 """Build evidence-bound prompts and validate citations across answer providers."""
 from dataclasses import dataclass
 import json
+import logging
+import re
 from app.generation.config import GenerationConfig, GenerationError, GeminiConfig, OllamaConfig, OpenRouterConfig
 
 INSUFFICIENT = "I don’t know based on the information in the selected report."
 
 
 CALCULATION_PROMPT = (
-    "If answering needs arithmetic on report figures (a change, percentage change, difference, sum, ratio or share), "
-    "do not calculate it yourself. Add a calculation object with operation set to one of percent_change, difference, "
+    "Only when the question asks for a figure the report does not print, and getting it needs arithmetic on report figures "
+    "(a change, percentage change, difference, sum, ratio or share), do not calculate it yourself: add a calculation object with operation set to one of percent_change, difference, "
     "sum, ratio or share, and inputs as a list of objects with label, value (the number exactly as printed in the passage), "
     "unit (thousand, million, billion, percent, or empty), year, and citation (the passage ID it comes from). "
     "For percent_change and difference list the earlier figure first; for ratio and share list the numerator first. "
-    "Write the answer with the placeholder {result} where the calculated value belongs, and cite the figures' passages. "
+    "When asked whether something rose or fell, use percent_change unless the question asks for an amount. "
+    "Write the answer with the placeholder {result} where the calculated value belongs; {result} already includes its unit, "
+    "so do not write a unit after it. Cite the figures' passages. "
     "Leave calculation out when no arithmetic is needed.\n")
 CALCULATION_SCHEMA = {'type': 'object', 'properties': {
     'operation': {'type': 'string', 'enum': ['percent_change', 'difference', 'sum', 'ratio', 'share']},
@@ -37,12 +41,32 @@ def apply_calculation(text, ids, request, passages, document):
     try:
         result = calculate(request, passages, document.get('year') if document else None)
     except CalculationError as exc:
-        message = f'FinSight could not verify this calculation: {exc}'
-        return message, ids, {'error': str(exc)}
+        kept = text.replace('{result}', 'an unverified figure')
+        return f'{kept} FinSight could not verify the calculation: {exc}', ids, {'error': str(exc)}
     shown = result.formatted()
-    text = text.replace('{result}', shown) if '{result}' in text else f'{text} The calculated result is {shown}.'
+    if '{result}' in text:
+        # The model sometimes repeats the unit after the placeholder ("{result} million"); keep it once.
+        unit = re.escape(result.unit) + r's?' if result.unit and result.unit != 'percent' else r'(?:%|percent)'
+        text = re.sub(r'\{result\}(\s*' + unit + r')?(?![a-z])', lambda _: shown, text)
+    else:
+        text = f'{text} The calculated result is {shown}.'
     cited = list(dict.fromkeys(ids + [item['citation'] for item in request['inputs']]))
     return text, cited, result.as_dict()
+
+
+def parse_json(content: str):
+    """Read the model's JSON even when it is wrapped in a Markdown fence or surrounded by text."""
+    text = content.strip()
+    fenced = re.search(r'```(?:json)?\s*(\{.*\})\s*```', text, re.S)
+    if fenced:
+        text = fenced.group(1)
+    try:
+        return json.loads(text)
+    except ValueError:
+        start, end = text.find('{'), text.rfind('}')
+        if start == -1 or end <= start:
+            raise
+        return json.loads(text[start:end + 1])
 
 
 def answer(question, passages, config: GenerationConfig | None = None, *, document=None, calculator=True):
@@ -73,7 +97,7 @@ def answer(question, passages, config: GenerationConfig | None = None, *, docume
         from app.generation.ollama import complete
         content, model = complete(prompt)
     try:
-        result = json.loads(content)
+        result = parse_json(content)
         text = result['answer']
         ids = result['citations']
         if not isinstance(text, str) or not text.strip() or not isinstance(ids, list) or any(type(i) is not int or not 1 <= i <= len(passages) for i in ids):
@@ -89,4 +113,5 @@ def answer(question, passages, config: GenerationConfig | None = None, *, docume
             text, ids, calculation = apply_calculation(text.strip(), ids, request, passages, document)
         return GeneratedAnswer(text.strip(), [passages[i - 1] for i in ids if 1 <= i <= len(passages)], model, calculation)
     except (ValueError, KeyError, TypeError):
+        logging.getLogger(__name__).warning('Unreadable model response from %s: %.300r', model, content)
         raise GenerationError('The model returned an invalid response. Try again or choose another model.', 502) from None
