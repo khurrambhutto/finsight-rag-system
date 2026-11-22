@@ -1,168 +1,173 @@
 # FinSight AI
 
-FinSight AI helps you research company reports. Upload a PDF, ask a question, and inspect the passages behind the answer. Each citation links to a physical page in the original report.
+FinSight answers questions about company annual reports and shows where each answer came from. Upload a
+report as a PDF, ask a question in plain English, and every answer lists the pages it used; each citation
+opens the original page. Comparisons such as "How much did revenue grow?" are calculated by FinSight
+itself, with both figures and their pages shown.
 
-The app extracts text and tables with Docling, searches report passages with Sentence Transformers and Qdrant, and generates answers with Gemini, OpenRouter, or a local Ollama model.
+It is a retrieval-augmented generation (RAG) project, measured on the public FinanceBench benchmark.
 
-## What you can do
+![FinSight answering a revenue question with a verified calculation and the cited table](docs/screenshots/answer.png)
 
-- Upload a report with its company and year, then track its processing status.
-- Browse extracted passages and open their source pages.
-- Ask questions about one selected report and inspect the retrieved evidence.
-- Choose a free OpenRouter model, a Gemini model, or a local Ollama model.
+## What it does
+
+- **Cited answers.** Every answer names the passages it used. Hover a citation to highlight its passage
+  in the margin; click it to open the PDF at that page.
+- **Checked calculations.** The model may only *request* a calculation (percentage change, difference,
+  sum, ratio or share) on cited figures. FinSight checks that each figure appears in its passage, puts the
+  figures in one unit, refuses zero denominators, mixed amounts and percentages, or figures dated after the
+  report, and only then calculates.
+- **Text and tables.** Docling extracts headings, paragraphs and tables page by page; tables stay tables.
+- **Hybrid search.** Dense embeddings and BM25 keyword search, fused and reranked by a cross-encoder.
+- **Your choice of model.** A free OpenRouter model, Google Gemini, or a local Ollama model.
+- **Evaluation page.** Compare runs on FinanceBench questions, read every answer beside the expected one,
+  and note why each failure happened.
+
+## Results
+
+Measured on 20 FinanceBench questions (14 to compare setups, 6 held out), answer model
+`gemini-flash-lite-latest` at temperature 0. Full method and analysis: [docs/evaluation-results.md](docs/evaluation-results.md).
+
+| Retrieval (development questions) | Evidence retrieved | Answer correct | Citation supported |
+|---|---|---|---|
+| Dense | 71% | 36% | 36% |
+| Dense + keyword | 79% | 43% | 36% |
+| **Dense + keyword + rerank** | 71% | **50%** | **50%** |
+
+On the 6 held-out test questions the chosen setup answered 4 correctly (67%). Most failures are
+"I don't know" answers rather than wrong figures. Prose answers are graded by an automated judge model,
+labelled as such in every result; single figures are compared by rule.
 
 ## How it works
 
-1. FastAPI saves the PDF and its metadata, then processes the report in the background. Docling extracts page-grounded text, headings, and tables. SQLite stores the report record and passages.
-2. On the first question, Sentence Transformers generates embeddings for the report passages and Qdrant stores them. Changed passages are reindexed on the next question.
-3. The question is embedded and matched against the selected report. The app restores nearby text or table context and sends the evidence to the chosen model.
-4. The model returns an answer and citation IDs. The app checks those IDs and displays links to the original PDF pages.
+```text
+Upload PDF ──> Docling (text, tables, page numbers) ──> passages in SQLite ──> embeddings in Qdrant
 
-PDFs and SQLite data live in `data/`. Docker volumes store Qdrant vectors and Ollama models across restarts.
-
-## Requirements
-
-- Python 3.10 or newer
-- Node.js 20.19+ or 22.12+
-- Docker and Docker Compose
-- An OpenRouter or Gemini API key, or enough memory to run an Ollama model locally
-
-Docling and the embedding model download assets on first use. Docling can require several gigabytes of memory and disk space, and long reports can take time to process on a CPU.
-
-## Run locally
-
-Start Qdrant from the project root:
-
-```sh
-docker compose up -d qdrant
+Question ──> dense search + BM25 keyword search ──> fused ──> cross-encoder rerank
+         ──> 8 passages with page context ──> model ──> answer + citation ids (+ calculation request)
+         ──> citations checked ──> calculation verified and run ──> answer with pages
 ```
 
-In a terminal, create the Python environment and start the backend:
+| Part | Technology |
+|---|---|
+| Frontend | React, TypeScript, Vite; a static landing page at `/`, the app at `/app/` |
+| Backend | Python, FastAPI |
+| PDF extraction | Docling |
+| Embeddings and reranking | Sentence Transformers (`all-MiniLM-L6-v2`, `ms-marco-MiniLM-L-6-v2`) |
+| Vector search | Qdrant |
+| Keyword search | BM25, in the backend |
+| Answer models | Gemini, OpenRouter (free models) or Ollama |
+| Storage | SQLite and the PDFs in `data/` |
+| Deployment | Docker Compose with nginx |
+
+## Run it with Docker
 
 ```sh
-python3 -m venv .venv
-source .venv/bin/activate
-pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
-pip install -r backend/requirements.txt
-uvicorn app.main:app --app-dir backend --reload
+cp .env.example .env          # add GEMINI_API_KEY or OPENROUTER_API_KEY
+docker compose up -d --build
 ```
 
-The PyTorch command installs CPU builds. Choose a suitable PyTorch build for your machine if you need GPU support.
-
-In another terminal, start the frontend:
-
-```sh
-cd frontend
-npm install
-npm run dev
-```
-
-Open [http://localhost:5173](http://localhost:5173). The API documentation is at [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs).
-
-Enter a company and year, upload a PDF, and wait for its status to become **Ready**. Select the report in **Ask a question**, choose a provider, and submit a question. Open a report in the library to inspect its passages or retry processing.
-
-## Choose an answer provider
-
-### OpenRouter
-
-Create an [OpenRouter API key](https://openrouter.ai/settings/keys), select **OpenRouter · Free**, and enter the key. **Auto · Free models** uses `openrouter/free`; the selector also lists free models that advertise JSON response support. Refresh the list to load the current catalog.
-
-The backend accepts only `openrouter/free` and model IDs ending in `:free`. Free models can have usage limits and variable availability. See the [OpenRouter free router documentation](https://openrouter.ai/docs/guides/routing/routers/free-router).
-
-### Gemini
-
-Create a [Gemini API key](https://aistudio.google.com/apikey), select **Gemini · Google**, and enter the key. Choose Gemini 3.5 Flash-Lite or Gemini 3.8 Flash. Usage depends on your Google project's quota and billing settings. See [Google's model documentation](https://ai.google.dev/gemini-api/docs/models).
-
-### Ollama
-
-Start Ollama and pull the default model:
+Open <http://localhost:8080>. The first question downloads the embedding and reranking models, and the
+first upload downloads Docling's models, so both take a minute. To answer with a local model instead:
 
 ```sh
-docker compose up -d ollama
+docker compose --profile ollama up -d
 docker compose exec ollama ollama pull bonsai-2:2b
 ```
 
-Select **Ollama · Local**. No API key is required.
+On Linux with an NVIDIA GPU, add `-f docker-compose.yml -f docker-compose.gpu.yml` to those commands.
 
-For the NVIDIA GPU override on Linux, start the services with:
+## Run it for development
+
+Requirements: Python 3.10+, Node.js 20.19+ or 22.12+, Docker, and an API key or enough memory for Ollama.
+Docling needs a few gigabytes of memory; a 100-page report takes about 5 minutes to process on a CPU.
 
 ```sh
-docker compose -f docker-compose.yml -f docker-compose.gpu.yml up -d
+docker compose up -d qdrant
+
+python3 -m venv .venv && source .venv/bin/activate
+pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+pip install -r backend/requirements.txt
+uvicorn app.main:app --app-dir backend --reload --env-file .env
+
+cd frontend && npm install && npm run dev
 ```
 
-The override expects NVIDIA device nodes and driver libraries under `/usr/lib/x86_64-linux-gnu`. Use the standard Compose configuration on other systems.
+Open <http://localhost:5173>. API documentation is at <http://127.0.0.1:8000/docs>.
+[docs/sample-questions.md](docs/sample-questions.md) lists questions with checked answers for a demo.
 
 ## Configuration
 
-Set environment variables before starting the backend. The defaults are listed in [.env.example](.env.example).
+Set these in `.env` (see [.env.example](.env.example)).
 
 | Variable | Default | Purpose |
-| --- | --- | --- |
+|---|---|---|
+| `GEMINI_API_KEY` | empty | Gemini key kept on the server |
+| `OPENROUTER_API_KEY` | empty | OpenRouter key kept on the server |
 | `QDRANT_URL` | `http://127.0.0.1:6333` | Qdrant endpoint |
-| `FINSIGHT_EMBEDDING_MODEL` | `sentence-transformers/all-MiniLM-L6-v2` | Passage and question embedding model |
 | `OLLAMA_URL` | `http://127.0.0.1:11434` | Ollama endpoint |
 | `OLLAMA_MODEL` | `bonsai-2:2b` | Local answer model |
-| `OPENROUTER_API_KEY` | Empty | Optional backend OpenRouter key |
-| `GEMINI_API_KEY` | Empty | Optional backend Gemini key |
-| `FINSIGHT_DATA_DIR` | `data/` in the project root | PDF and SQLite storage directory |
+| `FINSIGHT_EMBEDDING_MODEL` | `sentence-transformers/all-MiniLM-L6-v2` | Embedding model |
+| `FINSIGHT_RERANKER_MODEL` | `cross-encoder/ms-marco-MiniLM-L-6-v2` | Reranking model |
+| `FINSIGHT_RETRIEVAL` | `hybrid_rerank` | Retrieval: `dense`, `hybrid` or `hybrid_rerank` (the best measured) |
+| `FINSIGHT_DATA_DIR` | `data/` | Where PDFs, SQLite and evaluation runs are stored |
 
-To keep a provider key on the backend, copy `.env.example` to `.env`, add the key, and start the backend with:
+A key entered in the app is kept in the browser's local storage and sent with each question. OpenRouter
+and Gemini receive the question and the retrieved passages. With Ollama and the default local endpoints,
+everything runs on your machine.
+
+## Evaluate
 
 ```sh
-uvicorn app.main:app --app-dir backend --reload --env-file .env
+cd backend
+python -m app.evaluation prepare                                  # 20 questions and 10 PDFs
+python -m app.evaluation ingest                                   # process the reports
+python -m app.evaluation run --split dev --retrieval hybrid_rerank
+python -m app.evaluation run --split dev --retrieval hybrid_rerank --calculator
 ```
 
-The regular startup command does not load `.env` automatically. `.env` files are ignored by Git. A key entered in the app remains in memory until you reload the page or switch providers; it is not stored in the database or browser storage.
-
-OpenRouter and Gemini receive the question and retrieved passages. With the default local endpoints, extraction, embeddings, Qdrant, and Ollama run locally. Changing service URLs can send report content to another host.
+Each run is saved in `data/evaluation/runs/` with its configuration, every answer and a Markdown report,
+and appears on the **Evaluation** page.
 
 ## API
 
 | Endpoint | Purpose |
-| --- | --- |
+|---|---|
 | `POST /documents` | Upload a PDF and start processing |
 | `GET /documents` | List reports and their status |
-| `POST /documents/{id}/process` | Retry or repeat processing |
-| `GET /documents/{id}/chunks` | Inspect extracted passages |
+| `POST /documents/{id}/process` | Process a report again |
+| `GET /documents/{id}/chunks` | List extracted passages |
 | `GET /documents/{id}/file` | Open the original PDF |
 | `POST /questions` | Ask a question about one report |
-| `GET /models/openrouter` | List compatible free OpenRouter models |
-| `GET /models/gemini` | List the built-in Gemini choices |
-
-A question request can choose a provider:
+| `GET /models/openrouter`, `GET /models/gemini` | List answer models |
+| `GET /evaluations`, `GET /evaluations/{run_id}` | List runs, read one run |
+| `PUT /evaluations/{run_id}/notes` | Save a note on a question in a run |
 
 ```json
 {
-  "question": "What was revenue in 2022?",
+  "question": "What was the percentage increase in revenue from 2023 to 2024?",
   "document_id": "your-document-id",
-  "generation": {
-    "provider": "gemini",
-    "model": "gemini-3.5-flash-lite"
-  }
+  "generation": { "provider": "gemini", "model": "gemini-3.5-flash" },
+  "retrieval_mode": "hybrid_rerank"
 }
 ```
 
-Set `GEMINI_API_KEY` on the backend or include `api_key` in the `generation` object. For OpenRouter, use `"provider": "openrouter"` and a free model such as `"openrouter/free"`. Requests that omit `generation` use Ollama. The response contains the answer, citations, retrieved passages, and model name.
+The response holds the answer, its citations, the retrieved passages, the model name and, when one was
+run, the calculation with its inputs, pages, formula and result.
 
 ## Tests
 
-With the backend environment activated, run:
-
 ```sh
-PYTHONPATH=backend python -m unittest discover -s backend/tests -v
-```
-
-Build the frontend with:
-
-```sh
-cd frontend
-npm run build
+cd backend && python -m unittest discover -s tests
+cd frontend && npm run build
 ```
 
 ## Limitations
 
-- Answers can misread figures or cite passages that do not support a claim. Check the linked PDF before relying on an answer.
-- Table extraction can lose or misinterpret headers. Items that span multiple PDF pages are omitted because they cannot be assigned to one page reliably.
-- Retrieval uses dense search. Hybrid search, reranking, controlled calculations, and benchmark evaluation are described in [plan.md](plan.md) but are not implemented.
-- Questions currently target one report. The background processor is intended for a single local server process.
-- A model response without citations produces an error. An explicit insufficient-evidence response produces an "I don't know" answer.
+- Answers can still misread a figure or cite a passage that does not support it. Check the linked page.
+- Items that span two PDF pages are skipped, because they cannot be tied to one page; complex table
+  headers can be extracted imperfectly.
+- Questions target one report at a time.
+- The benchmark is small (20 questions) and uses a Flash-Lite model because of free-tier limits; prose
+  answers are graded by an automated judge that is sometimes inconsistent.
+- FinanceBench's repository states no licence, so its PDFs and question file are downloaded, not committed.

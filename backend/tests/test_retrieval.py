@@ -23,6 +23,7 @@ class RetrievalContextTests(unittest.TestCase):
         self.addCleanup(store.close)
         self.enterContext(patch('app.retrieval.search.client', return_value=store))
         self.enterContext(patch('app.retrieval.search.embedder', return_value=TestEncoder()))
+        self.enterContext(patch('app.retrieval.search.DEFAULT_MODE', 'dense'))
         self.document = {'id': 'report', 'company': 'Microsoft', 'year': 2024}
 
     def test_matching_table_keeps_revenue_row_with_years(self):

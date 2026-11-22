@@ -1,0 +1,210 @@
+{
+ "5d8a0c9b3a6c76d75fbecf217da62408d766f24a21a733e9e4e4b897cc109a06": {
+  "correct": true,
+  "reason": "The candidate correctly identifies the decrease in cash and provides supporting figures that confirm the ~42% decline mentioned in the reference."
+ },
+ "055e1ea23b39fedc558de8c8ee3455ab8cda05ccd11b9a2fb402a509fcaed9dd": {
+  "correct": false,
+  "reason": "The candidate failed to calculate or provide the quick ratio as requested and incorrectly claimed it was not used or mentioned in the context of assessing the company's liquidity."
+ },
+ "ab1fdb45e7cd0bf57e9da32fc5e7feeb4d1594a9bf76d808e16d34e4d73cdb80": {
+  "correct": true,
+  "reason": "The candidate correctly identified all three debt securities registered under 3M's name as of Q2 2023."
+ },
+ "26955f5aef3b2435d56801bdeadb8fb5ffca1b6989a9f3d76632c3e04547f687": {
+  "correct": true,
+  "reason": "The candidate reaches the same conclusion as the reference and includes the correct fact regarding 65 consecutive years of dividend increases."
+ },
+ "beb48d16cbfe77dfd62b00a47f13a8fdc51bb6f2782a95c27199763b77e3d1e0": {
+  "correct": true,
+  "reason": "The candidate correctly identifies the drop and provides accurate figures that support the percentage decline mentioned in the reference."
+ },
+ "422829f6d317aadfed847198bded33bd46ad3eb23356983e4446acc7cce5e2f0": {
+  "correct": true,
+  "reason": "The candidate correctly identified all three debt securities listed in the reference answer."
+ },
+ "ef170297cfe43918d0c3a522bdb6cb80d0f73472ad9261e53d4747bf8f5bed1e": {
+  "correct": true,
+  "reason": "The candidate reaches the same conclusion as the reference and provides consistent, accurate supporting information."
+ },
+ "1f36a32da1e915161d46c23d3f87f3da18902722f0b0a025aee83595704b9afa": {
+  "correct": true,
+  "reason": "The candidate confirms the drop, provides accurate figures, and correctly identifies the period."
+ },
+ "980b6e73c0cbd9741bc13fda887b7217a9b1ba81a75ff4bbbc453de3cc2a06fb": {
+  "correct": false,
+  "reason": "The candidate failed to address the total company store count and instead focused on the International segment."
+ },
+ "d2918b828c9b507635f203d9f87625e7ef162632d06dd0cd590b1b33e6306d5a": {
+  "correct": true,
+  "reason": "The candidate identifies the correct drivers for the SG&A reduction and provides additional relevant context."
+ },
+ "40984579540c551dd8736c85e12bd5ff1979dc3325518901f392183f9763453c": {
+  "correct": true,
+  "reason": "The candidate correctly identified all three debt securities registered to trade on the national securities exchange as specified in the reference answer."
+ },
+ "f45240056b50da1db76c1ba98618ef77261f270a415d6c824333ae11a5b683d8": {
+  "correct": true,
+  "reason": "The candidate correctly identifies the 65-year streak of dividend increases and confirms the stable distribution trend."
+ },
+ "d3e3d6f5a1200b4e8b202f780f78587677792e1bea3cde79f1cc94c7598c12b2": {
+  "correct": true,
+  "reason": "The candidate confirms the decline and provides accurate figures that corroborate the percentage change stated in the reference."
+ },
+ "b38564eb91ed34711bbd3550fd93142ca7deac1fe51ee85776100ad1b849f737": {
+  "correct": false,
+  "reason": "The candidate provides segment-level store counts that do not align with the total store figures provided in the reference answer."
+ },
+ "37142d4d0d6d41022fdeda971329714c8915775c87efd1f37526e24f2e2de58c": {
+  "correct": false,
+  "reason": "The candidate identified the wrong product category as the top performer by revenue."
+ },
+ "9c36fa9058d003cf66844a8d9b3bf0cfbc55d2671f54daa2d042d19c18e6b0eb": {
+  "correct": true,
+  "reason": "The candidate correctly identified all three debt securities listed in the reference answer."
+ },
+ "3e2960b0b4be4a4b45d0b77e60e4f1553ba7fb480589e69f3fcb248c380efa6b": {
+  "correct": true,
+  "reason": "The candidate reaches the same conclusion as the reference and includes the correct fact regarding 65 consecutive years of dividend increases."
+ },
+ "72cda7868a977558dcafd1b1110773236e9446509a447a87ca5b57ecc72d3ba5": {
+  "correct": false,
+  "reason": "The candidate incorrectly calculated the percentage change and expressed the absolute difference with an incorrect unit."
+ },
+ "049cb6e53f8b5b1e88cc88b244beff3c9e36f78b9ce22ef1e1fb7de78f8c7b6b": {
+  "correct": false,
+  "reason": "The candidate provides different figures for the number of stores compared to the reference answer."
+ },
+ "4ef6e8446aaf4c58825b56d712ab1158dfa22381bb092792dfcf2df5e7920295": {
+  "correct": false,
+  "reason": "The candidate identified the highest revenue category rather than the highest growth category as specified in the reference answer."
+ },
+ "778b7fba1e60949c948cb24bf2b4965ff6661bedd93c0a3e90795b7392f57e50": {
+  "correct": true,
+  "reason": "The candidate correctly identified all three debt securities listed in the reference answer."
+ },
+ "f24f161229eece268813b1a922acc5d06e90b966a5110a4a2b680e625511c129": {
+  "correct": false,
+  "reason": "The candidate failed to answer the question and provided an error message instead."
+ },
+ "a5756ac34606b871aeb9c2412067d7b4d008be9d28cbe58328638c789c6cb0da": {
+  "correct": true,
+  "reason": "The candidate correctly identified operating activities as the largest cash generator and provided figures consistent with the reference answer."
+ },
+ "82a29693dafdb4d93cb63443215a2912270fa91cfa1dee30d1e512aba68a89dc": {
+  "correct": true,
+  "reason": "The candidate correctly identifies the acquisitions made in FY 2022 and accurately notes that there were no major acquisitions for FY 2023 and FY 2021."
+ },
+ "4f4eee3f50577b23da97772b096a54802747b2df10f60dd303327c8b1cee94d9": {
+  "correct": true,
+  "reason": "The candidate provided the correct figure and referenced the same fiscal year."
+ },
+ "457601932a80f2a90da0dac8d505b64c366ea48b0a40221dd9a07951155cf490": {
+  "correct": true,
+  "reason": "The candidate correctly identified that the real growth in sales was flat (0% change) after adjusting for the specified items."
+ },
+ "11dbe6429ca2d14894cce951ed164bf06726484ab42f5b5ec8b767f0cc1e2445": {
+  "correct": true,
+  "reason": "The candidate correctly identified the drop and provided accurate supporting figures that align with the reference."
+ },
+ "d85b2456da3929b2bf1b51464003d899d7a9ce4f3e056ae03c84893b30dc78f4": {
+  "correct": false,
+  "reason": "The candidate fails to identify the change in total store count and focuses only on the international segment instead of the company-wide figures."
+ },
+ "bb039967c12b1b35d560a561ba3735ae658f375a7783652702baa87534c45173": {
+  "correct": false,
+  "reason": "The candidate reached a different conclusion regarding the liquidity profile and failed to provide the quick ratio figure requested."
+ },
+ "172b67e9240225097a68e6aaa9eafbb6e1b42ebb4e06e08e742cb957a15d4a92": {
+  "correct": true,
+  "reason": "The candidate correctly identified all three debt securities listed in the reference answer."
+ },
+ "1c49a0d7e2a0ed8a365df3e93796f935e67ad57a87e4e2e540c114260bb53af2": {
+  "correct": true,
+  "reason": "The candidate correctly identifies operating activities as the largest cash source and provides accurate figures matching the reference."
+ },
+ "13c41b3036204b5b7a84b0163070925953b02d5443631e57a592ffd4e9138866": {
+  "correct": true,
+  "reason": "The candidate correctly identifies the acquisitions made in FY2022 and accurately notes the absence of acquisitions in the other specified years."
+ },
+ "cce5f044d1ce9f0e3759d40788df1d2b0ab6fb787c0010354beddeb3b4b3e3db": {
+  "correct": true,
+  "reason": "The candidate correctly identified that the real growth was flat (0% change) and provided additional context consistent with the reference answer."
+ },
+ "20d61b9cfb785920460542535a90139f0f0c2a80d4e85385fdfd8e8f4b20ee4e": {
+  "correct": true,
+  "reason": "The candidate correctly identifies the decline and provides accurate supporting figures that align with the reference conclusion."
+ },
+ "e36dec589e26221776387f034649fdc94ad7ff3c38e27f15418c3902147c17f4": {
+  "correct": true,
+  "reason": "The candidate correctly identified all three debt securities and their exchange as listed in the reference answer."
+ },
+ "c31443c83b8ed15ec95614800b945f3c09013d63de5be7bcb18e41b37993bd49": {
+  "correct": true,
+  "reason": "The candidate correctly identifies the 65-year streak of dividend increases and confirms the stable trend."
+ },
+ "aba871b034b22f1c10d5de4a01e964d46b81827fbf1ff7d15f57e3add987c023": {
+  "correct": true,
+  "reason": "The candidate correctly identifies the decline and provides accurate supporting figures for the specified periods."
+ },
+ "160b7d78bcd7682b7f3ce6465ce7286a9e4fd4480faa771e15f895f49f9b4d6a": {
+  "correct": false,
+  "reason": "The candidate answer focuses on specific segments rather than the total store count change mentioned in the reference answer."
+ },
+ "697eed9bd75696692e8e4e9efae21394e9f83c4053d26169d15d01c3ea9280bd": {
+  "correct": true,
+  "reason": "The candidate correctly identified all three debt securities listed in the reference answer."
+ },
+ "4ba80f29818d63a5bad500742225ffc573bf24fad1c5fa2d5a1936250a24540a": {
+  "correct": true,
+  "reason": "The candidate correctly identifies the 65-year streak of dividend increases and provides additional accurate context supporting the stable trend."
+ },
+ "3b6b1f3e7e19ae08a1545fd64e6a1e71fb6b11aea24bf3ab1039420d2e526747": {
+  "correct": true,
+  "reason": "The candidate correctly identifies the decline and provides accurate figures that support the conclusion."
+ },
+ "d8b4855c6d0ccd5ef34b62c167d202089e0a8c7d3ad9af7ffc2c0f786782b8b1": {
+  "correct": true,
+  "reason": "The candidate correctly identifies that there was a change and provides detailed, accurate figures that support the overall conclusion."
+ },
+ "97ae6fbeec41874bb3f166bbc794a0afaeb741831f00a0089249e550a43ae389": {
+  "correct": false,
+  "reason": "The candidate identified the wrong product category as the top performer by revenue."
+ },
+ "7a4be222531038d11eb1783843aee8475d05520c431dcc2908a62fa25c306e6c": {
+  "correct": true,
+  "reason": "The candidate correctly identifies the stable dividend trend and includes the accurate figure of 65 consecutive years of increases."
+ },
+ "fbcdb62de966685ac87c989b90dc5244f7d513a1180182b14e8c2cba6890cd78": {
+  "correct": false,
+  "reason": "The candidate provided a specific dollar amount rather than the percentage decline specified in the reference answer."
+ },
+ "59201913c1d43bb8904f7de9698a03ab078ef04ca3361d8ceda237fefd33ac4c": {
+  "correct": false,
+  "reason": "The candidate provided figures for the Domestic segment only, failing to account for the total store count mentioned in the reference answer."
+ },
+ "5bd93c5a72e96b16aa7de7e12edf6884622aad04391d3404d16d7e7e4ab3d13c": {
+  "correct": false,
+  "reason": "The candidate identified the category with the highest revenue rather than the category with the highest growth as specified in the reference answer."
+ },
+ "5af8e36ef21b5ecf56aca18b34ef33ccac450b8a8fba2e951db621f0ceafbc70": {
+  "correct": false,
+  "reason": "The candidate failed to calculate the quick ratio and reached a different conclusion regarding the company's liquidity profile."
+ },
+ "aca0bde1978c55e2030cca66dd9686b43249f4844913aac5785092fce0eff99d": {
+  "correct": true,
+  "reason": "The candidate correctly identifies the 65-year streak of dividend increases and provides additional accurate context regarding the dividend history."
+ },
+ "d2758177c1ff63cb84de68c2ac4c8f83d78698d98756adb5f0c093ef8a3c24bf": {
+  "correct": true,
+  "reason": "The candidate correctly identified operating activities as the primary source of cash flow and provided accurate figures consistent with the reference."
+ },
+ "f7cff0a1a4f6a6ee8e76973f3eb972b6e5575141e02f9a52ef866c42fc7fcdf6": {
+  "correct": true,
+  "reason": "The candidate correctly identified the two acquisitions made in fiscal 2022 and noted that no other major acquisitions occurred in the specified years."
+ },
+ "4bbf935858311b11bf0df423de515674f3c33a2a3dc237b2279f76c84960afa9": {
+  "correct": true,
+  "reason": "The candidate correctly identifies that the real growth was flat or unchanged, matching the reference answer."
+ }
+}

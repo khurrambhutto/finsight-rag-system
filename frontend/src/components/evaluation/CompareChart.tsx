@@ -35,9 +35,7 @@ export function CompareChart({ runs }: CompareChartProps) {
                   <div key={id} className="compare-row" onMouseEnter={() => setHover(id)} onMouseLeave={() => setHover(null)}
                     tabIndex={0} onFocus={() => setHover(id)} onBlur={() => setHover(null)}
                     aria-label={`${name}: ${metric.label} ${percent(value)}`}>
-                    <span className="compare-track">
-                      <span className={`compare-bar series-${index + 1}`} style={{ width: `${(value ?? 0) * 100}%` }} />
-                    </span>
+                    <span className={`compare-bar series-${index + 1}`} style={{ '--v': value ?? 0 } as React.CSSProperties} />
                     <span className="compare-value">{percent(value)}</span>
                     {hover === id && (
                       <span className="compare-tip" role="tooltip">

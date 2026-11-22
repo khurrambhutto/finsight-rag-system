@@ -2,12 +2,13 @@
 .evaluation .page-header { margin-bottom: 0; flex-wrap: wrap; }
 .evaluation code { font-family: var(--font-fixed); font-size: 0.875em; }
 
-.run-picker select {
+.run-picker { min-width: 0; max-width: 100%; }
+.run-picker select { width: 100%;
   max-width: min(100%, 26rem); min-height: 2.4rem; padding: 0 2rem 0 0.75rem; font-size: 0.9375rem;
   border: 1px solid var(--rule-strong); border-radius: 8px; background: var(--sheet);
 }
 
-.run-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 0.75rem 1.5rem; border-top: 2px solid var(--ink); padding-top: 0.9rem; }
+.run-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr)); gap: 0.75rem 1.5rem; border-top: 2px solid var(--ink); padding-top: 0.9rem; }
 .run-facts dt { font-size: var(--step--1); color: var(--muted); }
 .run-facts dd { margin: 0.15rem 0 0; font-weight: 600; overflow-wrap: anywhere; }
 .run-note { font-size: 0.875rem; max-width: 70ch; }
@@ -24,9 +25,9 @@
 .compare-group { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: 1rem; align-items: center; }
 .compare-metric { font-size: 0.9375rem; font-weight: 600; }
 .compare-bars { display: grid; gap: 2px; border-left: 1px solid var(--rule-strong); }
-.compare-row { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 3rem; align-items: center; gap: 0.5rem; height: 1.25rem; outline-offset: 1px; }
-.compare-track { height: 100%; display: block; }
-.compare-bar { display: block; height: 100%; min-width: 2px; border-radius: 0 4px 4px 0; transition: opacity 120ms; }
+.compare-row { position: relative; display: flex; align-items: center; gap: 0.5rem; height: 1.25rem; outline-offset: 1px; }
+/* The bar takes its share of the row less room for the label, so the label always sits at the bar's end */
+.compare-bar { flex: none; width: calc(var(--v) * (100% - 3.5rem)); height: 100%; min-width: 2px; border-radius: 0 4px 4px 0; transition: opacity 120ms; }
 .compare-bars:hover .compare-row:not(:hover) .compare-bar { opacity: 0.45; }
 .compare-value { font-size: var(--step--1); font-weight: 600; color: var(--ink); }
 .compare-tip {

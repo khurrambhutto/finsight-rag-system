@@ -1,0 +1,533 @@
+{
+  "config": {
+    "run_id": "20261122-133615-test-hybrid",
+    "created_at": "2026-11-22T13:36:15.390042+00:00",
+    "split": "test",
+    "question_ids": [
+      "financebench_id_01275",
+      "financebench_id_00685",
+      "financebench_id_01077",
+      "financebench_id_01928",
+      "financebench_id_01930",
+      "financebench_id_04080"
+    ],
+    "retrieval": "hybrid",
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "reranker": null,
+    "answer_model": "gemini/gemini-flash-lite-latest",
+    "calculator": false,
+    "judge_model": "gemini/gemini-3.1-flash-lite",
+    "source": "patronus-ai/financebench data/financebench_open_source.jsonl",
+    "served_models": [
+      "gemini-3.5-flash-lite"
+    ]
+  },
+  "summary": {
+    "questions": 6,
+    "errors": 0,
+    "evidence_retrieval_rate": 0.667,
+    "answer_accuracy": 0.833,
+    "citation_support_rate": 0.667,
+    "median_latency_seconds": 7.17,
+    "mean_latency_seconds": 6.59,
+    "judged_automatically": 4,
+    "unjudged": 0
+  },
+  "results": [
+    {
+      "question_id": "financebench_id_01275",
+      "split": "test",
+      "doc_name": "BESTBUY_2023_10K",
+      "company": "Best Buy",
+      "question_type": "domain-relevant",
+      "question": "Among operations, investing, and financing activities, which brought in the most (or lost the least) cash flow for Best Buy in FY2023?",
+      "expected_answer": "Best Buy generated the most cash flow from operating activities in FY 2023 ($1.8 bn)",
+      "expected_evidence_pages": [
+        42
+      ],
+      "error": null,
+      "calculation": null,
+      "served_model": "gemini-3.5-flash-lite",
+      "latency_seconds": 6.92,
+      "generated_answer": "In fiscal 2023, operating activities brought in the most cash flow for Best Buy, providing $1,824 million, whereas investing and financing activities resulted in cash outflows of $962 million and $1,806 million, respectively.",
+      "retrieved_pages": [
+        29,
+        42,
+        55
+      ],
+      "cited_pages": [
+        29,
+        42
+      ],
+      "retrieved_passages": [
+        {
+          "page": 29,
+          "section": "Financing Activities",
+          "content_type": "text",
+          "text": "Financing Activities\n\nThe decrease in cash used in financing activities in fiscal 2023 was primarily driven by lower share repurchases."
+        },
+        {
+          "page": 29,
+          "section": "Cash Flows",
+          "content_type": "table",
+          "text": "Cash Flows\n\nCash flows were as follows ($ in millions):\n\n|                                                                   | 2023    | 2022      | 2021    |\n|-------------------------------------------------------------------|---------|-----------|---------|\n| Total cash provided by (used in):                                 |         |           |         |\n| Operating activities                                              | $ 1,824 | $ 3,252   | $ 4,927 |\n| Investing activities                                              | (962)   | (1,372)   | (788)   |\n| Financing activities                                              | (1,806) | (4,297)   | (876)   |\n| Effect of exchange rate changes on cash                           | (8)     | (3)       | 7       |\n| Increase (decrease) in cash, cash equivalents and restricted cash | $ (952) | $ (2,420) | $ 3,270 |"
+        },
+        {
+          "page": 42,
+          "section": "Consolidated Statements of Cash Flows",
+          "content_type": "table",
+          "text": "Consolidated Statements of Cash Flows\n\n$ in millions\n\n| Fiscal Years Ended                                                                                           | January 28, 2023   | January 29, 2022   | January 30, 2021   |\n|--------------------------------------------------------------------------------------------------------------|--------------------|--------------------|--------------------|\n| Operating activities                                                                                         |                    |                    |                    |\n| Net earnings                                                                                                 | $ 1,419            | $ 2,454            | $ 1,798            |\n| Adjustments to reconcile net earnings to total cash provided by operating activities:                        |                    |                    |                    |\n| Depreciation and amortization                                                                                | 918                | 869                | 839                |\n| Restructuring charges                                                                   "
+        },
+        {
+          "page": 29,
+          "section": "Investing Activities",
+          "content_type": "text",
+          "text": "Investing Activities\n\nThe decrease in cash used in investing activities in fiscal 2023 was primarily driven by the acquisitions of Current Health and Yardbird in fiscal 2022 and a decrease in purchases of investments, partially offset by an increase in capital spending for initiatives to support our business."
+        },
+        {
+          "page": 29,
+          "section": "Sources of Liquidity",
+          "content_type": "text",
+          "text": "Sources of Liquidity\n\nFunds generated by operating activities, available cash and cash equivalents, our credit facilities and other debt arrangements are our most significant sources of liquidity. We believe our sources of liquidity will be sufficient to fund operations and anticipated capital expenditures, share repurchases, dividends and strategic initiatives, including business combinations. However, in the event our liquidity is insufficient, we may be required to limit our spending. There can be no assurance that we will continue to generate cash flows at or above current levels or that we will be able to maintain our ability to borrow under our existing credit facilities or obtain additional financing, if necessary, on favorable terms.\n\nWe have a $1.25 billion five-year senior unsecured revolving credit facility agreement (the \"Five-Year Facility Agreement\") with a syndicate of banks. The FiveYear Facility Agreement permits borrowings of up to $1.25 billion and expires in May 2026. There were no borrowings outstanding under the Five-Year Facility Agreement as of January 28, 2023, or January 29, 2022."
+        },
+        {
+          "page": 55,
+          "section": "7. Leases",
+          "content_type": "table",
+          "text": "(1) Includes short-term leases, which are immaterial.\n\n(2) Supply chain-related amounts are included in Cost of sales.\n\nOther information related to our leases was as follows ($ in millions):\n\n|                                                                         | 2023   | 2022   |\n|-------------------------------------------------------------------------|--------|--------|\n| Cash paid for amounts included in the measurement of lease liabilities: |        |        |\n| Operating cash flows from operating leases                              | $ 781  | $ 814  |\n| Operating cash flows from finance leases                                | 1      | 1      |\n| Financing cash flows from finance leases                                | 18     | 18     |\n| Lease assets obtained in exchange for new lease liabilities:            |        |        |\n| Operating leases                                                        | 809    | 759    |\n| Finance leases                                                          | 18     | 21     |\n| Weighted average remaining lease term (in years):                       |        |        |\n| Operating leases                                                 "
+        },
+        {
+          "page": 29,
+          "section": "Liquidity and Capital Resources",
+          "content_type": "text",
+          "text": "The decrease in cash and cash equivalents in fiscal 2023 was primarily driven by share repurchases, capital expenditures and dividend payments. These decreases were partially offset by positive cash flows from operations, primarily driven by earnings.\n\nOur cash deposits held at financial institutions may exceed the amount of insurance provided on such deposits. Generally, these deposits may be redeemed upon demand and are maintained with financial institutions with reputable credit. We limit exposure relating to financial instruments by diversifying the financial instruments among various counterparties, which consist primarily of major financial institutions."
+        },
+        {
+          "page": 29,
+          "section": "Operating Activities",
+          "content_type": "text",
+          "text": "Operating Activities\n\nThe decrease in cash provided by operating activities in fiscal 2023 was primarily due to lower earnings and higher incentive compensation payments in the current year as a result of strong fiscal 2022 results, partially offset by the timing and volume of inventory purchases and payments."
+        }
+      ],
+      "evidence_retrieved": true,
+      "citation_supported": true,
+      "answer_correct": true,
+      "judged_by": "automated judge (gemini-3.1-flash-lite)",
+      "judge_reason": "The candidate correctly identifies operating activities as the largest cash source and provides accurate figures matching the reference."
+    },
+    {
+      "question_id": "financebench_id_00685",
+      "split": "test",
+      "doc_name": "BESTBUY_2023_10K",
+      "company": "Best Buy",
+      "question_type": "domain-relevant",
+      "question": "Are Best Buy's gross margins historically consistent (not fluctuating more than roughly 2% each year)? If gross margins are not a relevant metric for a company like this, then please state that and explain why.",
+      "expected_answer": "Yes, the margins have been consistent, there has been a minor decline of 1.1% in gross margins between FY2022 and FY2023.",
+      "expected_evidence_pages": [
+        40
+      ],
+      "error": null,
+      "calculation": null,
+      "served_model": "gemini-3.5-flash-lite",
+      "latency_seconds": 1.16,
+      "generated_answer": "I don\u2019t know based on the information in the selected report.",
+      "retrieved_pages": [
+        8,
+        21,
+        25,
+        26,
+        28,
+        60,
+        70
+      ],
+      "cited_pages": [],
+      "retrieved_passages": [
+        {
+          "page": 25,
+          "section": "Consolidated Results",
+          "content_type": "text",
+          "text": "In fiscal 2023, we generated $46.3 billion in revenue and our comparable sales declined 9.9%. Our comparable sales decline was due to multiple factors, including the following: (1) the lapping of strong sales in fiscal 2022 and fiscal 2021 that were driven by heightened demand during the pandemic for stay-athome focused purchases and the benefit of government stimulus payments; (2) the shift of consumer spending back into service areas such as travel and entertainment and away from durable goods; and (3) macroeconomic pressures, including high inflation, that resulted in overall softness in customer demand within the consumer electronics industry.\n\nRevenue, gross profit rate, SG&A and operating income rate changes in fiscal 2023 were primarily driven by our Domestic segment. For further discussion of each segment's rate changes, see Segment Performance Summary, below."
+        },
+        {
+          "page": 70,
+          "section": "BEST BUY CO., INC. SUBSIDIARIES OF THE REGISTRANT AT January 28, 2023 *",
+          "content_type": "text",
+          "text": "% China Business Trust\n\n# Indicates a subsidiary entity that is not wholly owned by us. In each instance, our ownership interest is greater than 90%.\n\nAlso doing business as:"
+        },
+        {
+          "page": 28,
+          "section": "Non-GAAP Financial Measures",
+          "content_type": "text",
+          "text": "(6) The non-GAAP adjustments primarily relate to the U.S., Canada and Mexico. As such, the income tax charge is calculated using the statutory tax rate of 24.5% for the U.S. and 26.4% for Canada applied to the non-GAAP adjustments of each country. There is no income tax charge for Mexico non-GAAP items and a minimal amount of U.S. non-GAAP items, as there was no tax benefit recognized on these expenses in the calculation of GAAP income tax expense.\n\nOur non-GAAP operating income rate decreased in fiscal 2023, primarily driven by our Domestic segment's lower gross profit rate and decreased leverage from lower sales volume on our fixed expenses, which resulted in an unfavorable SG&A rate.\n\nOur non-GAAP effective tax rate increased in fiscal 2023, primarily due to reduced tax benefits from the resolution of tax matters, stock-based compensation and federal tax credits, partially offset by the impact of lower pre-tax earnings."
+        },
+        {
+          "page": 21,
+          "section": "Information about our Executive Officers",
+          "content_type": "text",
+          "text": "Todd G. Hartman was appointed General Counsel in 2019 and has also served as Chief Risk Officer since 2017. In this role, he is responsible for the company's legal activities and its global risk program. He also serves as corporate secretary. Mr. Hartman joined Best Buy in 2006. He most recently served as chief risk and compliance officer, overseeing enterprise data security, customer data privacy, enterprise risk management, global security, business continuity/disaster recovery, internal investigations, crisis response management and compliance and ethics from 2017 to 2019. He continues to lead the risk functions in his current role. Mr. Hartman previously was Best Buy's deputy general counsel from 2011 to 2017. Before that, he served as the company's chief compliance officer and vice president of strategic alliances. Prior to joining Best Buy, Mr. Hartman was a partner at Minneapolis law firm Robins Kaplan. He serves as chair of the Best Buy Foundation and on the board of the Guthrie Theater.\n\nKamy Scarlett was appointed our Executive Vice President, Human Resources in 2017 and she also assumed responsibility for Best Buy Canada in 2021. In this role, she oversees talent develop"
+        },
+        {
+          "page": 25,
+          "section": "Consolidated Results",
+          "content_type": "text",
+          "text": "(1) Because retailers vary in how they record costs of operating their supply chain between cost of sales and SG&A, our gross profit rate and SG&A rate may not be comparable to other retailers' corresponding rates. For additional information regarding costs classified in cost of sales and SG&A, refer to Note 1, Summary of Significant Accounting Policies, of the Notes to Consolidated Financial Statements, included in Item 8, Financial Statements and Supplementary Data, of this Annual Report on Form 10-K.\n\nIn fiscal 2023, we generated $46.3 billion in revenue and our comparable sales declined 9.9%. Our comparable sales decline was due to multiple factors, including the following: (1) the lapping of strong sales in fiscal 2022 and fiscal 2021 that were driven by heightened demand during the pandemic for stay-athome focused purchases and the benefit of government stimulus payments; (2) the shift of consumer spending back into service areas such as travel and entertainment and away from durable goods; and (3) macroeconomic pressures, including high inflation, that resulted in overall softness in customer demand within the consumer electronics industry."
+        },
+        {
+          "page": 60,
+          "section": "10. Revenue",
+          "content_type": "text",
+          "text": "The following table includes estimated revenue from our contract liability balances expected to be recognized in future periods if performance of the contract is expected to have a duration of more than one year ($ in millions):"
+        },
+        {
+          "page": 26,
+          "section": "Domestic Segment",
+          "content_type": "text",
+          "text": "The restructuring charges incurred in fiscal 2023 primarily related to employee termination benefits related to an enterprise-wide restructuring initiative that commenced in the second quarter of fiscal 2023 to better align our spending with critical strategies and operations, as well as optimize our cost structure. Refer to Note 3, Restructuring, of the Notes to Consolidated Financial Statements, included in Item 8, Financial Statements and Supplementary Data, of this Annual Report on Form 10-K for additional information.\n\nOur operating income rate decreased in fiscal 2023, primarily driven by the unfavorable gross profit rate described above and decreased leverage from lower sales volume on our fixed expenses, which resulted in an unfavorable SG&A rate."
+        },
+        {
+          "page": 8,
+          "section": "Employee Benefits",
+          "content_type": "text",
+          "text": "The Compensation and Human Resources Committee of our Board oversees risks related to our human capital management through its regular review of our practices, policies and programs, which includes overall employee wellness and engagement in these areas, employee benefit plan compliance, leadership succession planning and wage, retention and hiring programs.\n\nFor more information on environmental and social matters, as well as human capital management, please see Best Buy's Fiscal 2023 Environmental, Social and Governance Report, including a Task Force for Climate Related Financial Disclosures index, expected to be published in June 2023, at\n\nhttps://corporate.bestbuy.com/sustainability. This website and the report are not part of this annual report and are not incorporated by reference herein."
+        }
+      ],
+      "evidence_retrieved": false,
+      "citation_supported": false,
+      "answer_correct": false,
+      "judged_by": "rule",
+      "judge_reason": "No answer was produced."
+    },
+    {
+      "question_id": "financebench_id_01077",
+      "split": "test",
+      "doc_name": "BESTBUY_2023_10K",
+      "company": "Best Buy",
+      "question_type": "domain-relevant",
+      "question": "What are major acquisitions that Best Buy has done in FY2023, FY2022 and FY2021?",
+      "expected_answer": "Best Buy closed two acquisitions, both these companies were already partially owned by Best Buy, but Best Buy acquired all outstanding shares of these two companies during FY 2022: (1) Current Health Ltd and (2) Two Peaks, LLC d/b/a Yardbird Furniture",
+      "expected_evidence_pages": [
+        51
+      ],
+      "error": null,
+      "calculation": null,
+      "served_model": "gemini-3.5-flash-lite",
+      "latency_seconds": 8.73,
+      "generated_answer": "In fiscal 2022, Best Buy acquired all of the outstanding shares of Current Health Ltd. (\"Current Health\") and Two Peaks, LLC d/b/a Yardbird Furniture (\"Yardbird\"). The provided passages do not mention any major acquisitions for fiscal 2023 or fiscal 2021.",
+      "retrieved_pages": [
+        12,
+        42,
+        44
+      ],
+      "cited_pages": [
+        42,
+        44
+      ],
+      "retrieved_passages": [
+        {
+          "page": 44,
+          "section": "Description of Business",
+          "content_type": "text",
+          "text": "We are driven by our purpose to enrich lives through technology and our vision to personalize and humanize technology solutions for every stage of life. We accomplish this by leveraging our combination of technology and a human touch to meet our customers' everyday needs, whether they come to us online, visit our stores or invite us into their homes. We have operations in the U.S. and Canada.\n\nWe have two reportable segments: Domestic and International. The Domestic segment is comprised of our operations in all states, districts and territories of the U.S. and our Best Buy Health business, and includes the brand names Best Buy, Best Buy Ads, Best Buy Business, Best Buy Health, CST, Current Health, Geek Squad, Lively, Magnolia, Pacific Kitchen and Home, TechLiquidators and Yardbird and the domain names bestbuy.com, currenthealth.com, lively.com, techliquidators.com and yardbird.com. All of our former stores in Mexico were closed as of the end of the first quarter of fiscal 2022, and our International segment is comprised of all operations in Canada under the brand names Best Buy, Best Buy Mobile and Geek Squad and the domain name bestbuy.ca.\n\nIn fiscal 2022, we acquired all of the o"
+        },
+        {
+          "page": 42,
+          "section": "Consolidated Statements of Cash Flows",
+          "content_type": "table",
+          "text": "Consolidated Statements of Cash Flows\n\n$ in millions\n\n| Fiscal Years Ended                                                                                           | January 28, 2023   | January 29, 2022   | January 30, 2021   |\n|--------------------------------------------------------------------------------------------------------------|--------------------|--------------------|--------------------|\n| Operating activities                                                                                         |                    |                    |                    |\n| Net earnings                                                                                                 | $ 1,419            | $ 2,454            | $ 1,798            |\n| Adjustments to reconcile net earnings to total cash provided by operating activities:                        |                    |                    |                    |\n| Depreciation and amortization                                                                                | 918                | 869                | 839                |\n| Restructuring charges                                                                   "
+        },
+        {
+          "page": 12,
+          "section": "Failure to effectively manage strategic ventures, alliances or acquisitions could have a negative impact on our business.",
+          "content_type": "text",
+          "text": "Failure to effectively manage strategic ventures, alliances or acquisitions could have a negative impact on our business.\n\nWe may decide to enter into new joint ventures, partnerships, alliances or acquisitions with third parties (collectively, \"new ventures\"). Assessing the viability of new ventures is typically subject to significant uncertainty, and the success of such new ventures can be adversely affected by many factors, including, for example:\n\ndifferent and incremental business and other risks of the new venture not identified in our diligence assessments;"
+        },
+        {
+          "page": 12,
+          "section": "Failure to effectively manage strategic ventures, alliances or acquisitions could have a negative impact on our business.",
+          "content_type": "text",
+          "text": "failure to generate expected synergies, such as cost reductions;\n\nunforeseen changes in the business environment of the new venture;\n\ndisputes or strategic differences with key employees or other third-party participants in the new venture; and"
+        },
+        {
+          "page": 12,
+          "section": "Failure to effectively manage strategic ventures, alliances or acquisitions could have a negative impact on our business.",
+          "content_type": "text",
+          "text": "failure to integrate aspects of the new venture into our existing business, such as new product or service offerings or information technology systems;\n\nfailure to maintain appropriate internal controls over financial reporting;\n\nfailure to generate expected synergies, such as cost reductions;"
+        },
+        {
+          "page": 12,
+          "section": "Failure to effectively manage strategic ventures, alliances or acquisitions could have a negative impact on our business.",
+          "content_type": "text",
+          "text": "failure to maintain appropriate internal controls over financial reporting;\n\nfailure to generate expected synergies, such as cost reductions;\n\nunforeseen changes in the business environment of the new venture;"
+        },
+        {
+          "page": 12,
+          "section": "Failure to effectively manage strategic ventures, alliances or acquisitions could have a negative impact on our business.",
+          "content_type": "text",
+          "text": "different and incremental business and other risks of the new venture not identified in our diligence assessments;\n\nfailure to attract, motivate and retain key employees of the new venture;\n\nuncertainty of forecasting financial performance;"
+        },
+        {
+          "page": 12,
+          "section": "Failure to effectively manage strategic ventures, alliances or acquisitions could have a negative impact on our business.",
+          "content_type": "text",
+          "text": "failure to attract, motivate and retain key employees of the new venture;\n\nuncertainty of forecasting financial performance;\n\nfailure to integrate aspects of the new venture into our existing business, such as new product or service offerings or information technology systems;"
+        }
+      ],
+      "evidence_retrieved": false,
+      "citation_supported": false,
+      "answer_correct": true,
+      "judged_by": "automated judge (gemini-3.1-flash-lite)",
+      "judge_reason": "The candidate correctly identifies the acquisitions made in FY2022 and accurately notes the absence of acquisitions in the other specified years."
+    },
+    {
+      "question_id": "financebench_id_01928",
+      "split": "test",
+      "doc_name": "AMCOR_2023Q4_EARNINGS",
+      "company": "Amcor",
+      "question_type": "novel-generated",
+      "question": "What Was AMCOR's Adjusted Non GAAP EBITDA for FY 2023",
+      "expected_answer": "AMCOR's Adj. EBITDA was $2,018mn in FY 2023",
+      "expected_evidence_pages": [
+        12
+      ],
+      "error": null,
+      "calculation": null,
+      "served_model": "gemini-3.5-flash-lite",
+      "latency_seconds": 7.42,
+      "generated_answer": "Amcor's adjusted non-GAAP EBITDA for the twelve months ended June 30, 2023 (FY 2023) was $2,018 million.",
+      "retrieved_pages": [
+        1,
+        2,
+        7,
+        11,
+        12
+      ],
+      "cited_pages": [
+        1,
+        12
+      ],
+      "retrieved_passages": [
+        {
+          "page": 1,
+          "section": "Key Financials (1)",
+          "content_type": "table",
+          "text": "EPS (diluted US cents)\n\n52.9\n\n70.5\n\n| Adjusted non-GAAP results   |   Twelve Months Ended June 30, - 2022 $ million |   Twelve Months Ended June 30, - 2023 $ million | Reported \u2206%   | Comparable constant - currency \u2206%   |\n|-----------------------------|-------------------------------------------------|-------------------------------------------------|---------------|-------------------------------------|\n| Net sales                   |                                          14,544 |                                          14,694 | 1             | -                                   |\n| EBITDA                      |                                           2,117 |                                           2,018 | (5)           | 1                                   |\n| EBIT                        |                                           1,701 |                                           1,608 | (5)           | 1                                   |\n| Net income                  |                                           1,224 |                                           1,089 | (11)          | (4)                                 |\n| EPS (diluted US cents)      |                 "
+        },
+        {
+          "page": 11,
+          "section": "Reconciliation of Non-GAAP Measures",
+          "content_type": "text",
+          "text": "Reconciliation of Non-GAAP Measures\n\nReconciliation of adjusted Earnings before interest, tax, depreciation and amortization (EBITDA), Earnings before interest and tax (EBIT), Net income, Earnings per share (EPS) and Free Cash Flow"
+        },
+        {
+          "page": 2,
+          "section": "Twelve months ended June 30, 2023",
+          "content_type": "text",
+          "text": "Net sales on a comparable constant currency basis were in line with the prior year, largely reflecting price/mix benefits of approximately 3%. Full year volumes were approximately 3% lower than last year.\n\nGAAP Net Income was $1,048 million and includes a $215 million gain on the sale of Amcor's business in Russia on December 23, 2022. Adjusted EBIT of $1,608 million was 1% higher than last year on a comparable constant currency basis. Adjusted EBIT margin of 10.9% includes an adverse impact of approximately 90 basis points related to increased sales dollars associated with passing through higher raw material costs and general inflation."
+        },
+        {
+          "page": 11,
+          "section": "Reconciliation of Non-GAAP Measures",
+          "content_type": "table",
+          "text": "Reconciliation of Non-GAAP Measures\n\nReconciliation of adjusted Earnings before interest, tax, depreciation and amortization (EBITDA), Earnings before interest and tax (EBIT), Net income, Earnings per share (EPS) and Free Cash Flow\n\n| ($ million)                                                                      | Three Months Ended June 30, 2022 - EBITDA                                | Three Months Ended June 30, 2022 - EBIT                                  | Three Months Ended June 30, 2022 - Net Income                            | Three Months Ended June 30, 2022 - EPS (Diluted US cents) (1)            | Three Months Ended June 30, 2023 - EBITDA   | Three Months Ended June 30, 2023 - EBIT   | Three Months Ended June 30, 2023 - Net Income   | Three Months Ended June 30, 2023 - EPS (Diluted US cents) (1)   |\n|----------------------------------------------------------------------------------|--------------------------------------------------------------------------|--------------------------------------------------------------------------|--------------------------------------------------------------------------|-------------------------------------------------------------------"
+        },
+        {
+          "page": 12,
+          "section": "Reconciliation of Non-GAAP Measures",
+          "content_type": "table",
+          "text": "| ($ million)                                                                      | Twelve Months Ended June 30, 2022 - EBITDA                               | Twelve Months Ended June 30, 2022 - EBIT                                 | Twelve Months Ended June 30, 2022 - Net Income                           | Twelve Months Ended June 30, 2022 - EPS (Diluted US cents) (1)   | Twelve Months Ended June 30, 2023 - EBITDA   | Twelve Months Ended June 30, 2023 - EBIT   | Twelve Months Ended June 30, 2023 - Net Income   | Twelve Months Ended June 30, 2023 - EPS (Diluted US cents) (1)   |\n|----------------------------------------------------------------------------------|--------------------------------------------------------------------------|--------------------------------------------------------------------------|--------------------------------------------------------------------------|------------------------------------------------------------------|----------------------------------------------|--------------------------------------------|--------------------------------------------------|------------------------------------------------------------------|\n| Net income attributable "
+        },
+        {
+          "page": 1,
+          "section": "Key Financials (1)",
+          "content_type": "text",
+          "text": "(1) Adjusted non-GAAP results exclude items which are not considered representative of ongoing operations. Comparable constant currency \u2206% excludes the impact of movements in foreign exchange rates and items affecting comparability. Further details related to non-GAAP measures and reconciliations to GAAP measures can be found under \"Presentation of non-GAAP information\" in this release.\n\nNote: All amounts referenced throughout this document are in US dollars unless otherwise indicated and numbers may not add up precisely to the totals provided due to rounding."
+        },
+        {
+          "page": 7,
+          "section": "Presentation of non-GAAP information",
+          "content_type": "text",
+          "text": "Presentation of non-GAAP information\n\nIncluded in this release are measures of financial performance that are not calculated in accordance with U.S. GAAP. These measures include adjusted EBITDA and EBITDA (calculated as earnings before interest and tax and depreciation and amortization), adjusted EBIT and EBIT (calculated as earnings before interest and tax), adjusted net income, adjusted earnings per share, adjusted free cash flow and net debt. In arriving at these nonGAAP measures, we exclude items that either have a non-recurring impact on the income statement or which, in the judgment of our management, are items that, either as a result of their nature or size, could, were they not singled out, potentially cause investors to extrapolate future performance from an improper base. Note that while amortization of acquired intangible assets is excluded from non-GAAP adjusted financial measures, the revenue of the acquired entities and all other expenses unless otherwise stated, are reflected in our non-GAAP financial performance earnings measures. While not all inclusive, examples of these items include:\n\nmaterial restructuring programs, including associated costs such as employee "
+        },
+        {
+          "page": 7,
+          "section": "Presentation of non-GAAP information",
+          "content_type": "text",
+          "text": "Amcor also evaluates performance on a comparable constant currency basis, which measures financial results assuming constant foreign currency exchange rates used for translation based on the average rates in effect for the comparable prior year period. In order to compute comparable constant currency results, we multiply or divide, as appropriate, current-year U.S. dollar results by the current year average foreign exchange rates and then multiply or divide, as appropriate, those amounts by the prior-year average foreign exchange rates. We then adjust for other items affecting comparability. While not all inclusive, examples of items affecting comparability include the difference between sales or earnings in the current period and the prior period related to acquired, disposed, or ceased operations. Comparable constant currency net sales performance also excludes the impact from passing through movements in raw material costs.\n\nManagement has used and uses these measures internally for planning, forecasting and evaluating the performance of the Company's reporting segments and certain of the measures are used as a component of Amcor's Board of Directors' measurement of Amcor's perf"
+        }
+      ],
+      "evidence_retrieved": true,
+      "citation_supported": true,
+      "answer_correct": true,
+      "judged_by": "automated judge (gemini-3.1-flash-lite)",
+      "judge_reason": "The candidate provided the correct figure and referenced the same fiscal year."
+    },
+    {
+      "question_id": "financebench_id_01930",
+      "split": "test",
+      "doc_name": "AMCOR_2023Q4_EARNINGS",
+      "company": "Amcor",
+      "question_type": "novel-generated",
+      "question": "How much was the Real change in Sales for AMCOR in FY 2023 vs FY 2022, if we exclude the impact of FX movement, passthrough costs and one-off items?",
+      "expected_answer": "The Real Growth was flat in FY 2023 vs FY 2022.",
+      "expected_evidence_pages": [
+        10
+      ],
+      "error": null,
+      "calculation": null,
+      "served_model": "gemini-3.5-flash-lite",
+      "latency_seconds": 4.84,
+      "generated_answer": "For the twelve months ended June 30, 2023, Amcor's net sales on a comparable constant currency basis (which excludes the impact of foreign exchange movements, raw material cost passthroughs, and items affecting comparability) were in line with the prior year (0% change), largely reflecting price/mix benefits of approximately 3% offset by full year volumes that were approximately 3% lower than last year.",
+      "retrieved_pages": [
+        2,
+        3,
+        4,
+        7,
+        10
+      ],
+      "cited_pages": [
+        2,
+        10
+      ],
+      "retrieved_passages": [
+        {
+          "page": 3,
+          "section": "June 2023 quarter",
+          "content_type": "text",
+          "text": "June 2023 quarter\n\nNet sales for the Amcor Group of $3,673 million were 6% lower than last year on a reported basis. This includes an unfavorable impact of approximately 2% related to items affecting comparability and price increases of approximately $25 million (representing 1% growth) related to the pass through of higher raw material costs. Movements in foreign exchange rates had no material impact on net sales for the quarter.\n\nNet sales on a comparable constant currency basis were approximately 5% lower than the same period last year. Volumes were approximately 7% lower than last year. This was partly offset by price/mix benefits of approximately 2%."
+        },
+        {
+          "page": 2,
+          "section": "Twelve months ended June 30, 2023",
+          "content_type": "text",
+          "text": "Twelve months ended June 30, 2023\n\nNet sales for the Amcor Group increased by 1% on a reported basis, which includes an unfavorable impact of approximately 3% related to movements in foreign exchange rates, an unfavorable impact of approximately 1% related to items affecting comparability, and price increases of approximately $775 million (representing 5% growth) related to the pass through of higher raw material costs.\n\nNet sales on a comparable constant currency basis were in line with the prior year, largely reflecting price/mix benefits of approximately 3%. Full year volumes were approximately 3% lower than last year."
+        },
+        {
+          "page": 3,
+          "section": "June 2023 quarter",
+          "content_type": "text",
+          "text": "June 2023 quarter\n\nNet sales of $2,777 million were 6% lower than last year on a reported basis, including a favorable impact of approximately 1% related to movements in foreign exchange rates, an unfavorable impact of approximately 3% related to items affecting comparability, and price increases of approximately $25 million (representing 1% growth) related to the pass through of higher raw material costs. On a comparable constant currency basis, net sales were approximately 5% lower than last year reflecting approximately 7% lower volumes, partly offset by price/mix benefits of 2%."
+        },
+        {
+          "page": 3,
+          "section": "Twelve months ended June 30, 2023",
+          "content_type": "text",
+          "text": "Twelve months ended June 30, 2023\n\nNet sales of $11,154 million were in line with last year on a reported basis, including an unfavorable impact of approximately 4% related to movements in foreign exchange rates, an unfavorable impact of approximately 2% related to items affecting comparability, and price increases of approximately $515 million (representing 5% growth) related to the pass through of higher raw material costs. On a comparable constant currency basis, net sales were approximately 1% higher than last year reflecting price/mix benefits of 4%, partly offset by approximately 3% lower volumes.\n\nIn North America, net sales were marginally lower than the prior year driven by lower volumes, partly offset by price/ mix benefits. Volumes were higher in the healthcare, pet care, cheese, and home and personal care categories, and this was more than offset by lower volumes in categories including condiments, meat, and ready meals."
+        },
+        {
+          "page": 4,
+          "section": "Twelve months ended June 30, 2023",
+          "content_type": "text",
+          "text": "Twelve months ended June 30, 2023\n\nNet sales of $3,540 million were 4% higher than last year on a reported basis, including an unfavorable impact of approximately 1% related to movements in foreign exchange rates and price increases of approximately $260 million (representing 8% growth) related to the pass through of higher raw material costs. On a comparable constant currency basis, net sales were approximately 3% lower than last year, reflecting price/mix benefits of approximately 1% offset by approximately 4% lower volumes.\n\nIn North America, overall beverage volumes were 6% lower than last year. Hot fill beverage container volumes were in line with the prior year as new business wins in key categories offset unfavorable consumer demand and customer destocking. Combined preform and cold fill container volumes were lower than the prior year. Overall specialty container volumes were lower than the prior year with growth in the healthcare, dairy and nutrition categories offset by weaker volumes in the food and home and personal care categories."
+        },
+        {
+          "page": 4,
+          "section": "June 2023 quarter",
+          "content_type": "text",
+          "text": "June 2023 quarter\n\nNet sales of $897 million were 5% lower than the same quarter last year on a reported basis including an unfavorable impact of 1% related to movements in foreign exchange rates. On a comparable constant currency basis, net sales were 4% lower than last year reflecting approximately 6% lower volumes, partly offset by price/mix benefits of approximately 2%.\n\nIn North America, overall beverage volumes were 8% lower than the same quarter last year as a result of lower consumer demand and customer destocking more than offsetting new business wins. June 2023 quarter hot fill beverage container volumes were 6% lower than last year, broadly in line with the market."
+        },
+        {
+          "page": 10,
+          "section": "Components of Fiscal 2023 Net Sales growth",
+          "content_type": "table",
+          "text": "Components of Fiscal 2023 Net Sales growth\n\n| ($ million)                           | Three Months Ended June 30 - Flexibles   | Three Months Ended June 30 - Rigid Packaging   | Three Months Ended June 30 - Total   | Twelve Months Ended June 30 - Flexibles   | Twelve Months Ended June 30 - Rigid Packaging   | Twelve Months Ended June 30 - Total   |\n|---------------------------------------|------------------------------------------|------------------------------------------------|--------------------------------------|-------------------------------------------|-------------------------------------------------|---------------------------------------|\n| Net sales fiscal year 2023            | 2,777                                    | 897                                            | 3,673                                | 11,154                                    | 3,540                                           | 14,694                                |\n| Net sales fiscal year 2022            | 2,967                                    | 942                                            | 3,909                                | 11,151                                    | 3,393             "
+        },
+        {
+          "page": 7,
+          "section": "Presentation of non-GAAP information",
+          "content_type": "text",
+          "text": "impacts related to the Russia-Ukraine conflict.\n\nAmcor also evaluates performance on a comparable constant currency basis, which measures financial results assuming constant foreign currency exchange rates used for translation based on the average rates in effect for the comparable prior year period. In order to compute comparable constant currency results, we multiply or divide, as appropriate, current-year U.S. dollar results by the current year average foreign exchange rates and then multiply or divide, as appropriate, those amounts by the prior-year average foreign exchange rates. We then adjust for other items affecting comparability. While not all inclusive, examples of items affecting comparability include the difference between sales or earnings in the current period and the prior period related to acquired, disposed, or ceased operations. Comparable constant currency net sales performance also excludes the impact from passing through movements in raw material costs.\n\nManagement has used and uses these measures internally for planning, forecasting and evaluating the performance of the Company's reporting segments and certain of the measures are used as a component of Amcor'"
+        }
+      ],
+      "evidence_retrieved": true,
+      "citation_supported": true,
+      "answer_correct": true,
+      "judged_by": "automated judge (gemini-3.1-flash-lite)",
+      "judge_reason": "The candidate correctly identified that the real growth was flat (0% change) and provided additional context consistent with the reference answer."
+    },
+    {
+      "question_id": "financebench_id_04080",
+      "split": "test",
+      "doc_name": "NIKE_2021_10K",
+      "company": "Nike",
+      "question_type": "metrics-generated",
+      "question": "When primarily referencing the income statement and the statement of financial position, what is the FY2021 inventory turnover ratio for Nike? Inventory turnover ratio is defined as: (FY2021 COGS) / (average inventory between FY2020 and FY2021). Round your answer to two decimal places.",
+      "expected_answer": "3.46",
+      "expected_evidence_pages": [
+        59,
+        61
+      ],
+      "error": null,
+      "calculation": null,
+      "served_model": "gemini-3.5-flash-lite",
+      "latency_seconds": 10.48,
+      "generated_answer": "For fiscal year 2021, Nike's inventory turnover ratio was 3.47, calculated using a cost of sales of $24,576 million and an average inventory of $7,110.5 million between fiscal year 2020 ($7,367 million) and fiscal year 2021 ($6,854 million).",
+      "retrieved_pages": [
+        32,
+        57,
+        59,
+        61,
+        67,
+        70
+      ],
+      "cited_pages": [
+        59,
+        61
+      ],
+      "retrieved_passages": [
+        {
+          "page": 32,
+          "section": "USE OF NON-GAAP FINANCIAL MEASURES",
+          "content_type": "table",
+          "text": "|                                                       | AVERAGE FOR THE TRAILING FIVE QUARTERS ENDED - MAY 31, 2021   | AVERAGE FOR THE TRAILING FIVE QUARTERS ENDED - MAY 31, 2020   |\n|-------------------------------------------------------|---------------------------------------------------------------|---------------------------------------------------------------|\n| Denominator                                           |                                                               |                                                               |\n| Total debt (2),(3)                                    | $ 12,890                                                      | $ 8,022                                                       |\n| Add: Shareholders' equity                             | 10,523                                                        | 8,938                                                         |\n| Less: Cash and equivalents and Short-term investments | 11,217                                                        | 4,756                                                         |\n| Total invested capital                                | $ 12,196                  "
+        },
+        {
+          "page": 57,
+          "section": "Opinions on the Financial Statements and Internal Control over Financial Reporting",
+          "content_type": "text",
+          "text": "Opinions on the Financial Statements and Internal Control over Financial Reporting\n\nWe have audited the accompanying consolidated balance sheets of NIKE, Inc. and its subsidiaries (the \"Company\") as of May 31, 2021 and 2020, and the related consolidated statements of income, of comprehensive income, of shareholders' equity and of cash flows for each of the three years in the period ended May 31, 2021, including the related notes and financial statement schedule listed in the index appearing under Item 15(a)(2) (collectively referred to as the \"consolidated financial statements\"). We also have audited the Company's internal control over financial reporting as of May 31, 2021, based on criteria established in Internal Control - Integrated Framework (2013) issued by the Committee of Sponsoring Organizations of the Treadway Commission (COSO).\n\nIn our opinion, the consolidated financial statements referred to above present fairly, in all material respects, the financial position of the Company as of May 31, 2021 and 2020, and the results of its operations and its cash flows for each of the three years in the period ended May 31, 2021 in conformity with accounting principles generally ac"
+        },
+        {
+          "page": 59,
+          "section": "CONSOLIDATED STATEMENTS OF INCOME",
+          "content_type": "table",
+          "text": "CONSOLIDATED STATEMENTS OF INCOME\n\n| (In millions, except per share data)        | YEAR ENDED MAY 31, - 2021   | YEAR ENDED MAY 31, - 2020   | YEAR ENDED MAY 31, - 2019   |\n|---------------------------------------------|-----------------------------|-----------------------------|-----------------------------|\n| Revenues                                    | $ 44,538 $                  | 37,403 $                    | 39,117                      |\n| Cost of sales                               | 24,576                      | 21,162                      | 21,643                      |\n| Gross profit                                | 19,962                      | 16,241                      | 17,474                      |\n| Demand creation expense                     | 3,114                       | 3,592                       | 3,753                       |\n| Operating overhead expense                  | 9,911                       | 9,534                       | 8,949                       |\n| Total selling and administrative expense    | 13,025                      | 13,126                      | 12,702                      |\n| Interest expense (income), net              | 262          "
+        },
+        {
+          "page": 70,
+          "section": "INCOME TAXES",
+          "content_type": "text",
+          "text": "The Company accounts for income taxes using the asset and liability method. This approach requires the recognition of deferred tax assets and liabilities for the expected future tax consequences of temporary differences between the carrying amounts and the tax basis of assets and liabilities. The Company records a valuation allowance to reduce deferred tax assets to the amount management believes is more likely than not to be realized. Realization of deferred tax assets is dependent on future taxable earnings and is therefore uncertain. At least quarterly, the Company assesses taxable income in prior carryback periods, the scheduled reversal of deferred tax liabilities, projected future taxable income and available tax planning strategies. The Company uses forecasts of taxable income and considers foreign tax credit utilization in making this assessment of realization, which are inherently uncertain and can result in significant variation between estimated and actual results. To the extent the Company believes that recovery is not likely, a valuation allowance is established against the net deferred tax asset, which increases the Company's income tax expense in the period when such"
+        },
+        {
+          "page": 61,
+          "section": "CONSOLIDATED BALANCE SHEETS",
+          "content_type": "table",
+          "text": "CONSOLIDATED BALANCE SHEETS\n\n| (In millions)                                        | MAY 31, - 2021   | MAY 31, - 2020   |\n|------------------------------------------------------|------------------|------------------|\n| ASSETS                                               |                  |                  |\n| Current assets:                                      |                  |                  |\n| Cash and equivalents                                 | $ 9,889 $        | 8,348            |\n| Short-term investments                               | 3,587            | 439              |\n| Accounts receivable, net                             | 4,463            | 2,749            |\n| Inventories                                          | 6,854            | 7,367            |\n| Prepaid expenses and other current assets            | 1,498            | 1,653            |\n| Total current assets                                 | 26,291           | 20,556           |\n| Property, plant and equipment, net                   | 4,904            | 4,866            |\n| Operating lease right-of-use assets, net             | 3,113            | 3,097            |\n| Identifiable intangible asset"
+        },
+        {
+          "page": 67,
+          "section": "INVENTORY VALUATION",
+          "content_type": "text",
+          "text": "INVENTORY VALUATION\n\nInventories are stated at lower of cost and net realizable value, and valued on either an average or a specific identification cost basis. In some instances, the Company ships products directly from its suppliers to the customer, with the related inventory and cost of sales recognized on a specific identification basis. Inventory costs primarily consist of product cost from the Company's suppliers, as well as inbound freight, import duties, taxes, insurance, logistics and other handling fees."
+        },
+        {
+          "page": 61,
+          "section": "CONSOLIDATED BALANCE SHEETS",
+          "content_type": "text",
+          "text": "The accompanying Notes to the Consolidated Financial Statements are an integral part of this statement."
+        },
+        {
+          "page": 70,
+          "section": "RECENTLY ADOPTED ACCOUNTING STANDARDS",
+          "content_type": "text",
+          "text": "RECENTLY ADOPTED ACCOUNTING STANDARDS\n\nIn October 2016, the FASB issued ASU No. 2016-16, Income Taxes (Topic 740): Intra-Entity Transfers of Assets Other Than Inventory. The updated guidance requires companies to recognize the income tax consequences of an intra-entity transfer of an asset other than inventory when the transfer occurs. Income tax effects of intra-entity transfers of inventory will continue to be deferred until the inventory has been sold to a third party. The Company adopted the standard on June 1, 2018, using a modified retrospective approach, with the cumulative effect of applying the new standard recognized in Retained earnings at the date of adoption. The adoption resulted in reductions to Retained earnings, Deferred income taxes and other assets and Prepaid\n\n2021 FORM 10-K 68"
+        }
+      ],
+      "evidence_retrieved": true,
+      "citation_supported": true,
+      "answer_correct": true,
+      "judged_by": "rule",
+      "judge_reason": "Figures compared after unit conversion, within 1%."
+    }
+  ]
+}

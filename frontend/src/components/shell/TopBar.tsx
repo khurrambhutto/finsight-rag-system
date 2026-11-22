@@ -1,7 +1,7 @@
 import type { GenerationConfig, Page } from '../../types';
 import { modelLabel } from '../../services/models';
 import { Tick } from '../common/Tick';
-import { IconChevron } from '../common/Icons';
+import { IconChevron, IconSliders } from '../common/Icons';
 
 interface TopBarProps {
   page: Page;
@@ -33,8 +33,9 @@ export function TopBar({ page, onNavigate, reportCount, generation, onOpenSettin
       </nav>
 
       <button type="button" className="model-button" onClick={onOpenSettings} aria-label={`Answer model: ${modelLabel(generation)}. Change`}>
+        <IconSliders size={16} className="model-icon" />
         <span className="model-name">{modelLabel(generation)}</span>
-        <IconChevron size={14} />
+        <IconChevron size={14} className="model-chevron" />
       </button>
     </header>
   );

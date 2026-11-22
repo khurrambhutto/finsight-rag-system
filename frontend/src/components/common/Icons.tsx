@@ -23,4 +23,5 @@ export const IconCheck = icon(<path d="m5 12.5 4.5 4.5L19 7" />);
 export const IconChevron = icon(<path d="m7 10 5 5 5-5" />);
 export const IconRefresh = icon(<><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8" /><path d="M4 4v4h4" /><path d="M4 13a8 8 0 0 0 14.5 4.5L20 16" /><path d="M20 20v-4h-4" /></>);
 export const IconPanel = icon(<><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M15 4v16" /></>);
+export const IconSliders = icon(<><path d="M4 6h10" /><path d="M18 6h2" /><circle cx="16" cy="6" r="2" /><path d="M4 18h4" /><path d="M12 18h8" /><circle cx="10" cy="18" r="2" /></>);
 export const IconPlus = icon(<><path d="M12 5v14" /><path d="M5 12h14" /></>);

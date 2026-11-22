@@ -1,0 +1,1198 @@
+{
+  "config": {
+    "run_id": "20261122-132110-dev-hybrid_rerank",
+    "created_at": "2026-11-22T13:21:10.059835+00:00",
+    "split": "dev",
+    "question_ids": [
+      "financebench_id_00288",
+      "financebench_id_00460",
+      "financebench_id_01902",
+      "financebench_id_00605",
+      "financebench_id_00601",
+      "financebench_id_00606",
+      "financebench_id_00438",
+      "financebench_id_00591",
+      "financebench_id_00807",
+      "financebench_id_00941",
+      "financebench_id_01858",
+      "financebench_id_08286",
+      "financebench_id_04209",
+      "financebench_id_03282"
+    ],
+    "retrieval": "hybrid_rerank",
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+    "answer_model": "gemini/gemini-flash-lite-latest",
+    "calculator": false,
+    "judge_model": "gemini/gemini-3.1-flash-lite",
+    "source": "patronus-ai/financebench data/financebench_open_source.jsonl",
+    "served_models": [
+      "gemini-3.5-flash-lite"
+    ],
+    "rescored_at": "2026-11-22T13:32:21.233890+00:00"
+  },
+  "summary": {
+    "questions": 14,
+    "errors": 0,
+    "evidence_retrieval_rate": 0.714,
+    "answer_accuracy": 0.429,
+    "citation_support_rate": 0.5,
+    "median_latency_seconds": 2.2,
+    "mean_latency_seconds": 3.64,
+    "judged_automatically": 5,
+    "unjudged": 0
+  },
+  "results": [
+    {
+      "question_id": "financebench_id_00288",
+      "split": "dev",
+      "doc_name": "BESTBUY_2024Q2_10Q",
+      "company": "Best Buy",
+      "question_type": "novel-generated",
+      "question": "Was there any drop in Cash & Cash equivalents between FY 2023 and Q2 of FY2024?",
+      "expected_answer": "Yes, there was a decline of ~42% between FY2023 and Q2 of FY 2024.",
+      "expected_evidence_pages": [
+        20
+      ],
+      "error": null,
+      "calculation": null,
+      "served_model": "gemini-3.5-flash-lite",
+      "latency_seconds": 12.91,
+      "generated_answer": "Yes, cash and cash equivalents decreased from $1,874 million at January 28, 2023 (the end of fiscal year 2023) to $1,093 million at July 29, 2023 (in the second quarter of fiscal 2024).",
+      "retrieved_pages": [
+        3,
+        6,
+        8,
+        10,
+        20,
+        21
+      ],
+      "cited_pages": [
+        3,
+        8,
+        20
+      ],
+      "retrieved_passages": [
+        {
+          "page": 20,
+          "section": "Liquidity and Capital Resources",
+          "content_type": "text",
+          "text": "The decrease in cash and cash equivalents from January 28, 2023, was primarily due to the timing and volume of inventory purchases and payments, dividend payments and capital expenditures, partially offset by earnings."
+        },
+        {
+          "page": 21,
+          "section": "Liquidity and Capital Resources",
+          "content_type": "text",
+          "text": "The increase in cash and cash equivalents from July 30, 2022, was primarily due to positive cash flows from operations, primarily driven by earnings and the timing and volume of inventory purchases and payments, partially offset by capital expenditures, dividend payments and share repurchases."
+        },
+        {
+          "page": 6,
+          "section": "Condensed Consolidated Statements of Cash Flows",
+          "content_type": "table",
+          "text": "Condensed Consolidated Statements of Cash Flows\n\n$ in millions (unaudited)\n\n|                                                                                                 | Six Months Ended - July 29, 2023   | Six Months Ended - July 30, 2022   |\n|-------------------------------------------------------------------------------------------------|------------------------------------|------------------------------------|\n| Operating activities                                                                            |                                    |                                    |\n| Net earnings                                                                                    | $ 518 $                            | 647                                |\n| Adjustments to reconcile net earnings to total cash provided by (used in) operating activities: |                                    |                                    |\n| Depreciation and amortization                                                                   | 473                                | 453                                |\n| Restructuring charges                                                         "
+        },
+        {
+          "page": 21,
+          "section": "Cash Flows",
+          "content_type": "table",
+          "text": "Cash Flows\n\nCash flows were as follows ($ in millions):\n\n|                                                              | Six Months Ended - July 29, 2023   | Six Months Ended - July 30, 2022   |\n|--------------------------------------------------------------|------------------------------------|------------------------------------|\n| Total cash provided by (used in):                            |                                    |                                    |\n| Operating activities                                         | $ 181                              | $ (709)                            |\n| Investing activities                                         | (381)                              | (484)                              |\n| Financing activities                                         | (560)                              | (861)                              |\n| Effect of exchange rate changes on cash and cash equivalents | (2)                                | 1                                  |\n| Decrease in cash, cash equivalents and restricted cash       | $ (762)                            | $ (2,053)                          |"
+        },
+        {
+          "page": 8,
+          "section": "Total Cash, Cash Equivalents and Restricted Cash",
+          "content_type": "table",
+          "text": "Total Cash, Cash Equivalents and Restricted Cash\n\nCash, cash equivalents and restricted cash reported on our Condensed Consolidated Balance Sheets are reconciled to the total shown on our Condensed Consolidated Statements of Cash Flows as follows ($ in millions):\n\n|                                                  | July 29, 2023   | January 28, 2023   | July 30, 2022   |\n|--------------------------------------------------|-----------------|--------------------|-----------------|\n| Cash and cash equivalents                        | $ 1,093         | $ 1,874            | $ 840           |\n| Restricted cash included in Other current assets | 398             | 379                | 312             |\n| Total cash, cash equivalents and restricted cash | $ 1,491         | $ 2,253            | $ 1,152         |"
+        },
+        {
+          "page": 3,
+          "section": "Condensed Consolidated Balance Sheets",
+          "content_type": "table",
+          "text": "Condensed Consolidated Balance Sheets\n\n$ in millions, except per share amounts (unaudited)\n\n|                                                                                                                                                              | July 29, 2023   | January 28, 2023   | July 30, 2022   |\n|--------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------|--------------------|-----------------|\n| Assets                                                                                                                                                       |                 |                    |                 |\n| Current assets                                                                                                                                               |                 |                    |                 |\n| Cash and cash equivalents                                                                                                                                    | $ 1,093         | $ 1,874            | $ 840           |\n| Receivables, net"
+        },
+        {
+          "page": 20,
+          "section": "Liquidity and Capital Resources",
+          "content_type": "table",
+          "text": "Liquidity and Capital Resources\n\nWe closely manage our liquidity and capital resources. Our liquidity requirements depend on key variables, including the level of investment required to support our business strategies, the performance of our business, capital expenditures, dividends, credit facilities, short-term borrowing arrangements and working capital management. We modify our approach to managing these variables as changes in our operating environment arise. For example, capital expenditures and share repurchases are a component of our cash flow and capital management strategy, which, to a large extent, we can adjust in response to economic and other changes in our business environment. We have a disciplined approach to capital allocation, which focuses on investing in key priorities that support our strategy.\n\nCash and cash equivalents were as follows ($ in millions):\n\n|                           | July 29, 2023   | January 28, 2023   | July 30, 2022   |\n|---------------------------|-----------------|--------------------|-----------------|\n| Cash and cash equivalents | $ 1,093         | $ 1,874            | $ 840           |"
+        },
+        {
+          "page": 10,
+          "section": "Recurring Fair Value Measurements",
+          "content_type": "table",
+          "text": "Recurring Fair Value Measurements\n\nFinancial assets accounted for at fair value were as follows ($ in millions):\n\n|                                                           | Balance Sheet Location (1)   | Fair Value Hierarchy   | Fair Value at - July 29, 2023   | Fair Value at - January 28, 2023   | Fair Value at - July 30, 2022   |\n|-----------------------------------------------------------|------------------------------|------------------------|---------------------------------|------------------------------------|---------------------------------|\n| Assets                                                    |                              |                        |                                 |                                    |                                 |\n| Money market funds (2)                                    | Cash and cash equivalents    | Level 1                | $ 104                           | $ 280                              | $ 1                             |\n| Time deposits (3)                                         | Cash and cash equivalents    | Level 2                | 117                             | 203                                | 26   "
+        }
+      ],
+      "evidence_retrieved": true,
+      "citation_supported": true,
+      "answer_correct": true,
+      "judged_by": "automated judge (gemini-3.1-flash-lite)",
+      "judge_reason": "The candidate confirms the decline and provides accurate figures that corroborate the percentage change stated in the reference."
+    },
+    {
+      "question_id": "financebench_id_00460",
+      "split": "dev",
+      "doc_name": "BESTBUY_2024Q2_10Q",
+      "company": "Best Buy",
+      "question_type": "novel-generated",
+      "question": "Was there any change in the number of Best Buy stores between Q2 of FY2024 and FY2023?",
+      "expected_answer": "Yes, there is decline in number stores by 1.32% from 982 stores in Q2 FY 2023 to 969 by the end of Q2 FY2024.",
+      "expected_evidence_pages": [
+        17
+      ],
+      "error": null,
+      "calculation": null,
+      "served_model": "gemini-3.5-flash-lite",
+      "latency_seconds": 3.43,
+      "generated_answer": "Yes, there were changes in the number of Best Buy stores between the second quarter of fiscal 2023 and fiscal 2024. In the Domestic segment, the number of Best Buy stores at the end of the second quarter was 907 in fiscal 2024 (down from 908 at the beginning of that quarter) and 930 in fiscal 2023 (down from 931 at the beginning of that quarter). In the International segment (Canada), the number of Best Buy stores at the end of the second quarter was 128 in fiscal 2024 (up from 127 at the beginning of that quarter) and 127 in fiscal 2023.",
+      "retrieved_pages": [
+        8,
+        14,
+        17,
+        19,
+        27
+      ],
+      "cited_pages": [
+        17,
+        19
+      ],
+      "retrieved_passages": [
+        {
+          "page": 17,
+          "section": "Domestic Segment",
+          "content_type": "table",
+          "text": "(1) Comparable online sales are included in the comparable sales calculation.\n\nThe decrease in revenue in the second quarter and first six months of fiscal 2024 was primarily driven by comparable sales declines in appliances, home theater, computing and mobile phones, partially offset by comparable sales growth in gaming. Online revenue of $2.8 billion and $5.5 billion in the second quarter and first six months of fiscal 2024 decreased 7.1% and 9.7% on a comparable basis, respectively. These decreases in revenue were primarily due to the reasons described above and within the Consolidated Results section, above.\n\nDomestic segment stores open at the beginning and end of the second quarters of fiscal 2024 and fiscal 2023 were as follows:\n\n|                |   Fiscal 2024 - Total Stores at Beginning of Second Quarter | Fiscal 2024 - Stores Opened   | Fiscal 2024 - Stores Closed   |   Fiscal 2024 - Total Stores at End of Second Quarter |   Fiscal 2023 - Total Stores at Beginning of Second Quarter | Fiscal 2023 - Stores Opened   | Fiscal 2023 - Stores Closed   |   Fiscal 2023 - Total Stores at End of Second Quarter |\n|----------------|----------------------------------------------------"
+        },
+        {
+          "page": 19,
+          "section": "International Segment",
+          "content_type": "table",
+          "text": "International segment stores open at the beginning and end of the second quarters of fiscal 2024 and fiscal 2023 were as follows:\n\n|                 |   Fiscal 2024 - Total Stores at Beginning of Second Quarter | Fiscal 2024 - Stores Opened   | Fiscal 2024 - Stores Closed   |   Fiscal 2024 - Total Stores at End of Second Quarter |   Fiscal 2023 - Total Stores at Beginning of Second Quarter | Fiscal 2023 - Stores Opened   | Fiscal 2023 - Stores Closed   |   Fiscal 2023 - Total Stores at End of Second Quarter |\n|-----------------|-------------------------------------------------------------|-------------------------------|-------------------------------|-------------------------------------------------------|-------------------------------------------------------------|-------------------------------|-------------------------------|-------------------------------------------------------|\n| Canada          |                                                             |                               |                               |                                                       |                                                             |                               |      "
+        },
+        {
+          "page": 17,
+          "section": "Domestic Segment",
+          "content_type": "text",
+          "text": "We continuously monitor store performance as part of a market-driven, omnichannel strategy. As we approach the expiration of leases, we evaluate various options for each location, including whether a store should remain open. We currently expect to close a total of 20 to 30 Best Buy stores and open approximately 5 Outlet Centers in fiscal 2024.\n\nDomestic segment revenue mix percentages and comparable sales percentage changes by revenue category were as follows:"
+        },
+        {
+          "page": 27,
+          "section": "SIGNATURES",
+          "content_type": "text",
+          "text": "I, Corie Barry, certify that:\n\nI have reviewed this Quarterly Report on Form 10-Q of Best Buy Co., Inc.;\n\nBased on my knowledge, this report does not contain any untrue statement of a material fact or omit to state a material fact necessary to make the statements made, in light of the circumstances under which such statements were made, not misleading with respect to the period covered by this report;"
+        },
+        {
+          "page": 14,
+          "section": "Item 2. Management's Discussion and Analysis of Financial Condition and Results of Operations",
+          "content_type": "text",
+          "text": "Item 2. Management's Discussion and Analysis of Financial Condition and Results of Operations\n\nUnless the context otherwise requires, the use of the terms \"Best Buy, \" \"we, \" \"us\" and \"our\" refers to Best Buy Co., Inc. and its consolidated subsidiaries. Any references to our website addresses do not constitute incorporation by reference of the information contained on the websites.\n\nManagement's Discussion and Analysis of Financial Condition and Results of Operations (\"MD&A\") is intended to provide a reader of our financial statements with a narrative from the perspective of our management on our financial condition, results of operations, liquidity and certain other factors that may affect our future results. Unless otherwise noted, transactions and other factors significantly impacting our financial condition, results of operations and liquidity are discussed in order of magnitude. Our MD&A should be read in conjunction with our Annual Report on Form 10-K for the fiscal year ended January 28, 2023 (including the information presented therein under Risk Factors), as well as our other reports on Forms 10-Q and 8-K and other publicly available information. All amounts herein are una"
+        },
+        {
+          "page": 8,
+          "section": "1. Basis of Presentation",
+          "content_type": "text",
+          "text": "1. Basis of Presentation\n\nUnless the context otherwise requires, the use of the terms \"Best Buy, \" \"we, \" \"us\" and \"our\" in these Notes to Condensed Consolidated Financial Statements refers to Best Buy Co., Inc. and, as applicable, its consolidated subsidiaries.\n\nIn the opinion of management, the accompanying condensed consolidated financial statements contain all adjustments necessary for a fair presentation as prescribed by accounting principles generally accepted in the U.S. (\"GAAP\"). All adjustments were comprised of normal recurring adjustments, except as noted in these Notes to Condensed Consolidated Financial Statements."
+        },
+        {
+          "page": 17,
+          "section": "Domestic Segment",
+          "content_type": "text",
+          "text": "The decrease in revenue in the second quarter and first six months of fiscal 2024 was primarily driven by comparable sales declines in appliances, home theater, computing and mobile phones, partially offset by comparable sales growth in gaming. Online revenue of $2.8 billion and $5.5 billion in the second quarter and first six months of fiscal 2024 decreased 7.1% and 9.7% on a comparable basis, respectively. These decreases in revenue were primarily due to the reasons described above and within the Consolidated Results section, above.\n\nDomestic segment stores open at the beginning and end of the second quarters of fiscal 2024 and fiscal 2023 were as follows:"
+        },
+        {
+          "page": 19,
+          "section": "International Segment",
+          "content_type": "text",
+          "text": "International segment stores open at the beginning and end of the second quarters of fiscal 2024 and fiscal 2023 were as follows:"
+        }
+      ],
+      "evidence_retrieved": true,
+      "citation_supported": true,
+      "answer_correct": false,
+      "judged_by": "automated judge (gemini-3.1-flash-lite)",
+      "judge_reason": "The candidate provides segment-level store counts that do not align with the total store figures provided in the reference answer."
+    },
+    {
+      "question_id": "financebench_id_01902",
+      "split": "dev",
+      "doc_name": "BESTBUY_2024Q2_10Q",
+      "company": "Best Buy",
+      "question_type": "novel-generated",
+      "question": "Which Best Buy product category performed the best (by top line) in the domestic (USA) Market during Q2 of FY2024?",
+      "expected_answer": "The entertainment segment experienced the highest growth of 9% during Q2 FY2024, primarily from gaming division.",
+      "expected_evidence_pages": [
+        18
+      ],
+      "error": null,
+      "calculation": null,
+      "served_model": "gemini-3.5-flash-lite",
+      "latency_seconds": 2.08,
+      "generated_answer": "In the Domestic (USA) market during Q2 of fiscal 2024 (three months ended July 29, 2023), the Computing and Mobile Phones product category performed the best by top line, generating $3,674 million in revenue.",
+      "retrieved_pages": [
+        8,
+        13,
+        14,
+        17,
+        27
+      ],
+      "cited_pages": [
+        13
+      ],
+      "retrieved_passages": [
+        {
+          "page": 14,
+          "section": "Overview",
+          "content_type": "text",
+          "text": "We are driven by our purpose to enrich lives through technology and our vision to personalize and humanize technology solutions for every stage of life. We accomplish this by leveraging our combination of technology and a human touch to meet our customers' everyday needs, whether they come to us online, visit our stores or invite us into their homes.\n\nWe have two reportable segments: Domestic and International. The Domestic segment is comprised of our operations in all states, districts and territories of the U.S. and our Best Buy Health business. The International segment is comprised of all our operations in Canada.\n\nOur fiscal year ends on the Saturday nearest the end of January. Our business, like that of many retailers, is seasonal. A large proportion of our revenue and earnings is generated in the fiscal fourth quarter, which includes the majority of the holiday shopping season."
+        },
+        {
+          "page": 27,
+          "section": "SIGNATURES",
+          "content_type": "text",
+          "text": "I, Corie Barry, certify that:\n\nI have reviewed this Quarterly Report on Form 10-Q of Best Buy Co., Inc.;\n\nBased on my knowledge, this report does not contain any untrue statement of a material fact or omit to state a material fact necessary to make the statements made, in light of the circumstances under which such statements were made, not misleading with respect to the period covered by this report;"
+        },
+        {
+          "page": 8,
+          "section": "1. Basis of Presentation",
+          "content_type": "text",
+          "text": "1. Basis of Presentation\n\nUnless the context otherwise requires, the use of the terms \"Best Buy, \" \"we, \" \"us\" and \"our\" in these Notes to Condensed Consolidated Financial Statements refers to Best Buy Co., Inc. and, as applicable, its consolidated subsidiaries.\n\nIn the opinion of management, the accompanying condensed consolidated financial statements contain all adjustments necessary for a fair presentation as prescribed by accounting principles generally accepted in the U.S. (\"GAAP\"). All adjustments were comprised of normal recurring adjustments, except as noted in these Notes to Condensed Consolidated Financial Statements."
+        },
+        {
+          "page": 14,
+          "section": "Item 2. Management's Discussion and Analysis of Financial Condition and Results of Operations",
+          "content_type": "text",
+          "text": "Item 2. Management's Discussion and Analysis of Financial Condition and Results of Operations\n\nUnless the context otherwise requires, the use of the terms \"Best Buy, \" \"we, \" \"us\" and \"our\" refers to Best Buy Co., Inc. and its consolidated subsidiaries. Any references to our website addresses do not constitute incorporation by reference of the information contained on the websites.\n\nManagement's Discussion and Analysis of Financial Condition and Results of Operations (\"MD&A\") is intended to provide a reader of our financial statements with a narrative from the perspective of our management on our financial condition, results of operations, liquidity and certain other factors that may affect our future results. Unless otherwise noted, transactions and other factors significantly impacting our financial condition, results of operations and liquidity are discussed in order of magnitude. Our MD&A should be read in conjunction with our Annual Report on Form 10-K for the fiscal year ended January 28, 2023 (including the information presented therein under Risk Factors), as well as our other reports on Forms 10-Q and 8-K and other publicly available information. All amounts herein are una"
+        },
+        {
+          "page": 17,
+          "section": "Domestic Segment",
+          "content_type": "text",
+          "text": "The decrease in revenue in the second quarter and first six months of fiscal 2024 was primarily driven by comparable sales declines in appliances, home theater, computing and mobile phones, partially offset by comparable sales growth in gaming. Online revenue of $2.8 billion and $5.5 billion in the second quarter and first six months of fiscal 2024 decreased 7.1% and 9.7% on a comparable basis, respectively. These decreases in revenue were primarily due to the reasons described above and within the Consolidated Results section, above.\n\nDomestic segment stores open at the beginning and end of the second quarters of fiscal 2024 and fiscal 2023 were as follows:"
+        },
+        {
+          "page": 17,
+          "section": "Domestic Segment",
+          "content_type": "text",
+          "text": "We continuously monitor store performance as part of a market-driven, omnichannel strategy. As we approach the expiration of leases, we evaluate various options for each location, including whether a store should remain open. We currently expect to close a total of 20 to 30 Best Buy stores and open approximately 5 Outlet Centers in fiscal 2024.\n\nDomestic segment revenue mix percentages and comparable sales percentage changes by revenue category were as follows:"
+        },
+        {
+          "page": 13,
+          "section": "11. Segments",
+          "content_type": "table",
+          "text": "11. Segments\n\nReportable segment and product category revenue information was as follows ($ in millions):\n\n|                               | Three Months Ended - July 29, 2023   | Three Months Ended - July 30, 2022   | Six Months Ended - July 29, 2023   | Six Months Ended - July 30, 2022   |\n|-------------------------------|--------------------------------------|--------------------------------------|------------------------------------|------------------------------------|\n| Revenue by reportable segment |                                      |                                      |                                    |                                    |\n| Domestic                      | $ 8,890                              | $ 9,569                              | $ 17,691                           | $ 19,463                           |\n| International                 | 693                                  | 760                                  | 1,359                              | 1,513                              |\n| Total revenue                 | $ 9,583                              | $ 10,329                             | $ 19,050                           | $ 20,976      "
+        },
+        {
+          "page": 13,
+          "section": "11. Segments",
+          "content_type": "text",
+          "text": "11. Segments\n\nReportable segment and product category revenue information was as follows ($ in millions):"
+        }
+      ],
+      "evidence_retrieved": false,
+      "citation_supported": false,
+      "answer_correct": false,
+      "judged_by": "automated judge (gemini-3.1-flash-lite)",
+      "judge_reason": "The candidate identified the wrong product category as the top performer by revenue."
+    },
+    {
+      "question_id": "financebench_id_00605",
+      "split": "dev",
+      "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+      "company": "Ulta Beauty",
+      "question_type": "novel-generated",
+      "question": "What percent of Ulta Beauty's total spend on stock repurchases for FY 2023 occurred in Q4 of FY2023?",
+      "expected_answer": "36%. The answer here assumes FY2023 refers to the 12 months ended on January 28, 2023 (although the company refers to this period as its fiscal 2022.",
+      "expected_evidence_pages": [
+        3
+      ],
+      "error": null,
+      "calculation": null,
+      "served_model": "gemini-3.5-flash-lite",
+      "latency_seconds": 1.63,
+      "generated_answer": "I don\u2019t know based on the information in the selected report.",
+      "retrieved_pages": [
+        1,
+        3,
+        6,
+        7,
+        9
+      ],
+      "cited_pages": [],
+      "retrieved_passages": [
+        {
+          "page": 3,
+          "section": "Share Repurchase Program",
+          "content_type": "text",
+          "text": "Share Repurchase Program\n\nDuring the fourth quarter of fiscal 2022, the Company repurchased 722,457 shares of its common stock at a cost of $328.1 million. During fiscal 2022, the Company repurchased 2.2 million shares of its common stock at a cost of $900.0 million. As of January 28, 2023, $1.1 billion remained available under the $2.0 billion share repurchase program announced in March 2022."
+        },
+        {
+          "page": 1,
+          "section": "Net Income of $340.8 Million or $6.68 Per Diluted Share",
+          "content_type": "text",
+          "text": "Net Income of $340.8 Million or $6.68 Per Diluted Share\n\nBOLINGBROOK, Ill.--(BUSINESS WIRE)-- Ulta Beauty, Inc. (NASDAQ: ULTA) today announced financial results for the thirteen-week period (\"fourth quarter\") and fifty-two-week period (\"fiscal year\") ended January 28, 2023 compared to the same periods ended January 29, 2022."
+        },
+        {
+          "page": 3,
+          "section": "Fiscal 2023 Outlook",
+          "content_type": "table",
+          "text": "Fiscal 2023 Outlook\n\nFor fiscal 2023, the Company plans to:\n\n|                                       | FY23 Outlook                     |\n|---------------------------------------|----------------------------------|\n| Net sales                             | $10.95 billion to $11.05 billion |\n| Comparable sales                      | 4% to 5%                         |\n| New stores, net                       | 25-30                            |\n| Remodel and relocation projects       | 20-30                            |\n| Operating margin                      | 14.7% to 15.0%                   |\n| Diluted earnings per share            | $24.70 to $25.40                 |\n| Share repurchases                     | approximately $900 million       |\n| Effective tax rate                    | approximately 24.6%              |\n| Capital expenditures                  | $400 million to $475 million     |\n| Depreciation and amortization expense | $245 million to $250 million     |"
+        },
+        {
+          "page": 1,
+          "section": "Net Income of $340.8 Million or $6.68 Per Diluted Share",
+          "content_type": "text",
+          "text": "\"Ulta Beauty's strong fourth quarter results punctuate an exceptional year with record sales, profitability, and member growth, reflecting robust demand and best-in-class execution,\" said Dave Kimbell, chief executive officer. \"For the first time in our 33-year history, Ulta Beauty's annual revenue surpassed ten billion dollars, our annual net income exceeded one billion dollars, and we exceeded 40 million Ultamate Rewards members. These milestone achievements demonstrate the power of Ulta Beauty's highly differentiated model, the health of the growing beauty category, and our winning culture and outstanding teams.\"\n\nKimbell continued, \"As we move into fiscal 2023, we remain optimistic about the strength and resiliency of the beauty category, and I am excited about the opportunities ahead to continue to expand our leadership position, capture market share gains, and drive long term value for all our stakeholders.\""
+        },
+        {
+          "page": 7,
+          "section": "Ulta Beauty, Inc. Condensed Consolidated Balance Sheets (In thousands)",
+          "content_type": "table",
+          "text": "Ulta Beauty, Inc. Condensed Consolidated Balance Sheets (In thousands)\n\n|                                            | January 28, 2023 (Unaudited)   | January 29, 2022   |\n|--------------------------------------------|--------------------------------|--------------------|\n| Assets                                     |                                |                    |\n| Current assets:                            |                                |                    |\n| Cash and cash equivalents                  | $ 737,877                      | $ 431,560          |\n| Receivables, net                           | 199,422                        | 233,682            |\n| Merchandise inventories, net               | 1,603,451                      | 1,499,218          |\n| Prepaid expenses and other current assets  | 130,246                        | 110,814            |\n| Prepaid income taxes                       | 38,308                         | 5,909              |\n| Total current assets                       | 2,709,304                      | 2,281,183          |\n| Property and equipment, net                | 1,009,273                      | 914,476            |\n| Operating lease"
+        },
+        {
+          "page": 6,
+          "section": "Ulta Beauty, Inc. Consolidated Statements of Income (In thousands, except per share data)",
+          "content_type": "table",
+          "text": "Ulta Beauty, Inc. Consolidated Statements of Income (In thousands, except per share data)\n\n| Net sales                                    | 13 Weeks Ended - January 28, 2023 (Unaudited) - $ 3,226,773   | 13 Weeks Ended - January 28, 2023 (Unaudited) - 100.0%   | 13 Weeks Ended - January 29, 2022 (Unaudited) - $ 2,729,388   | 13 Weeks Ended - January 29, 2022 (Unaudited) - 100.0%   |\n|----------------------------------------------|---------------------------------------------------------------|----------------------------------------------------------|---------------------------------------------------------------|----------------------------------------------------------|\n| Cost of sales                                | 2,014,270                                                     | 62.4%                                                    | 1,702,059                                                     | 62.4%                                                    |\n| Gross profit                                 | 1,212,503                                                     | 37.6%                                                    | 1,027,329                                           "
+        },
+        {
+          "page": 9,
+          "section": "Ulta Beauty, Inc. Sales by Category",
+          "content_type": "table",
+          "text": "|                                     | 52 Weeks Ended - January 28, 2023   | 52 Weeks Ended - January 29, 2022   |\n|-------------------------------------|-------------------------------------|-------------------------------------|\n| Cosmetics                           | 42%                                 | 43%                                 |\n| Haircare products and styling tools | 21%                                 | 20%                                 |\n| Skincare                            | 17%                                 | 17%                                 |\n| Fragrance and bath                  | 14%                                 | 14%                                 |\n| Services                            | 3%                                  | 3%                                  |\n| Accessories and other               | 3%                                  | 3%                                  |\n|                                     | 100%                                | 100%                                |"
+        },
+        {
+          "page": 9,
+          "section": "Ulta Beauty, Inc. Sales by Category",
+          "content_type": "table",
+          "text": "Ulta Beauty, Inc. Sales by Category\n\nThe following tables set forth the approximate percentage of net sales by primary category:\n\n|                                     | 13 Weeks Ended - January 28, 2023   | 13 Weeks Ended - January 29, 2022   |\n|-------------------------------------|-------------------------------------|-------------------------------------|\n| Cosmetics                           | 40%                                 | 41%                                 |\n| Haircare products and styling tools | 20%                                 | 20%                                 |\n| Skincare                            | 16%                                 | 15%                                 |\n| Fragrance and bath                  | 18%                                 | 18%                                 |\n| Services                            | 3%                                  | 3%                                  |\n| Accessories and other               | 3%                                  | 3%                                  |\n|                                     | 100%                                | 100%                                |"
+        }
+      ],
+      "evidence_retrieved": true,
+      "citation_supported": false,
+      "answer_correct": false,
+      "judged_by": "rule",
+      "judge_reason": "No answer was produced."
+    },
+    {
+      "question_id": "financebench_id_00601",
+      "split": "dev",
+      "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+      "company": "Ulta Beauty",
+      "question_type": "novel-generated",
+      "question": "What drove the reduction in SG&A expense as a percent of net sales in FY2023?",
+      "expected_answer": "Lower marketing expenses and leverage of incentive compensation due to higher sales. The answer here assumes FY2023 refers to the 12 months ended on January 28, 2023 (although the company refers to this period as its fiscal 2022.",
+      "expected_evidence_pages": [
+        2
+      ],
+      "error": null,
+      "calculation": null,
+      "served_model": "gemini-3.5-flash-lite",
+      "latency_seconds": 1.62,
+      "generated_answer": "I don\u2019t know based on the information in the selected report.",
+      "retrieved_pages": [
+        1,
+        2,
+        3
+      ],
+      "cited_pages": [],
+      "retrieved_passages": [
+        {
+          "page": 2,
+          "section": "For the Fourth Quarter of Fiscal 2022",
+          "content_type": "text",
+          "text": "Gross profit increased 18.0% to $1.2 billion compared to $1.0 billion in the fourth quarter of fiscal 2021. As a percentage of net sales, gross profit of 37.6% was flat compared to the fourth quarter of fiscal 2021, primarily due to leverage of fixed costs, favorable channel mix shifts, and strong growth in other revenue, offset by higher inventory shrink.\n\nSelling, general and administrative (SG&A) expenses increased 17.3% to $762.7 million compared to $650.0 million in the fourth quarter of fiscal 2021. As a percentage of net sales, SG&A expenses decreased to 23.6% compared to 23.8% in the fourth quarter of fiscal 2021, primarily due to leverage of marketing expenses and incentive compensation due to higher sales, partially offset by deleverage of store payroll and benefits due to wage investments and deleverage in corporate overhead due to strategic investments.\n\nOperating income increased 19.2% to $447.6 million, or 13.9% of net sales, compared to $375.6 million, or 13.8% of net sales, in the fourth quarter of fiscal 2021."
+        },
+        {
+          "page": 2,
+          "section": "For the Full Year of Fiscal 2022",
+          "content_type": "text",
+          "text": "Gross profit increased 20.1% to $4.0 billion compared to $3.4 billion in fiscal 2021. As a percentage of net sales, gross profit increased to 39.6% compared to 39.0% in fiscal 2021, primarily due to leverage of fixed costs, strong growth in other revenue, and favorable channel mix shifts, partially offset by higher inventory shrink and lower merchandise margin.\n\nSG&A expenses increased 16.2% to $2.4 billion compared to $2.1 billion in fiscal 2021. As a percentage of net sales, SG&A expenses decreased to 23.5% compared to 23.9% in fiscal 2021, primarily due to lower marketing expenses and leverage of incentive compensation due to higher sales, partially offset by deleverage of corporate overhead due to strategic investments and deleverage of store payroll and benefits due to wage investments.\n\nOperating income increased 26.3% to $1.6 billion, or 16.1% of net sales, compared to $1.3 billion, or 15.0% of net sales, in fiscal 2021."
+        },
+        {
+          "page": 2,
+          "section": "For the Full Year of Fiscal 2022",
+          "content_type": "text",
+          "text": "Comparable sales increased 15.6% compared to an increase of 37.9% in fiscal 2021, driven by a 10.8% increase in transactions and a 4.3% increase in average ticket.\n\nGross profit increased 20.1% to $4.0 billion compared to $3.4 billion in fiscal 2021. As a percentage of net sales, gross profit increased to 39.6% compared to 39.0% in fiscal 2021, primarily due to leverage of fixed costs, strong growth in other revenue, and favorable channel mix shifts, partially offset by higher inventory shrink and lower merchandise margin.\n\nSG&A expenses increased 16.2% to $2.4 billion compared to $2.1 billion in fiscal 2021. As a percentage of net sales, SG&A expenses decreased to 23.5% compared to 23.9% in fiscal 2021, primarily due to lower marketing expenses and leverage of incentive compensation due to higher sales, partially offset by deleverage of corporate overhead due to strategic investments and deleverage of store payroll and benefits due to wage investments."
+        },
+        {
+          "page": 2,
+          "section": "For the Fourth Quarter of Fiscal 2022",
+          "content_type": "text",
+          "text": "Comparable sales (sales for stores open at least 14 months and e-commerce sales) increased 15.6% compared to an increase of 21.4% in the fourth quarter of fiscal 2021, driven by a 13.6% increase in transactions and a 1.8% increase in average ticket.\n\nGross profit increased 18.0% to $1.2 billion compared to $1.0 billion in the fourth quarter of fiscal 2021. As a percentage of net sales, gross profit of 37.6% was flat compared to the fourth quarter of fiscal 2021, primarily due to leverage of fixed costs, favorable channel mix shifts, and strong growth in other revenue, offset by higher inventory shrink.\n\nSelling, general and administrative (SG&A) expenses increased 17.3% to $762.7 million compared to $650.0 million in the fourth quarter of fiscal 2021. As a percentage of net sales, SG&A expenses decreased to 23.6% compared to 23.8% in the fourth quarter of fiscal 2021, primarily due to leverage of marketing expenses and incentive compensation due to higher sales, partially offset by deleverage of store payroll and benefits due to wage investments and deleverage in corporate overhead due to strategic investments."
+        },
+        {
+          "page": 3,
+          "section": "Fiscal 2023 Outlook",
+          "content_type": "table",
+          "text": "Fiscal 2023 Outlook\n\nFor fiscal 2023, the Company plans to:\n\n|                                       | FY23 Outlook                     |\n|---------------------------------------|----------------------------------|\n| Net sales                             | $10.95 billion to $11.05 billion |\n| Comparable sales                      | 4% to 5%                         |\n| New stores, net                       | 25-30                            |\n| Remodel and relocation projects       | 20-30                            |\n| Operating margin                      | 14.7% to 15.0%                   |\n| Diluted earnings per share            | $24.70 to $25.40                 |\n| Share repurchases                     | approximately $900 million       |\n| Effective tax rate                    | approximately 24.6%              |\n| Capital expenditures                  | $400 million to $475 million     |\n| Depreciation and amortization expense | $245 million to $250 million     |"
+        },
+        {
+          "page": 2,
+          "section": "For the Fourth Quarter of Fiscal 2022",
+          "content_type": "text",
+          "text": "Selling, general and administrative (SG&A) expenses increased 17.3% to $762.7 million compared to $650.0 million in the fourth quarter of fiscal 2021. As a percentage of net sales, SG&A expenses decreased to 23.6% compared to 23.8% in the fourth quarter of fiscal 2021, primarily due to leverage of marketing expenses and incentive compensation due to higher sales, partially offset by deleverage of store payroll and benefits due to wage investments and deleverage in corporate overhead due to strategic investments.\n\nOperating income increased 19.2% to $447.6 million, or 13.9% of net sales, compared to $375.6 million, or 13.8% of net sales, in the fourth quarter of fiscal 2021.\n\nThe tax rate increased to 24.6% compared to 22.9% in the fourth quarter of fiscal 2021."
+        },
+        {
+          "page": 2,
+          "section": "For the Full Year of Fiscal 2022",
+          "content_type": "text",
+          "text": "SG&A expenses increased 16.2% to $2.4 billion compared to $2.1 billion in fiscal 2021. As a percentage of net sales, SG&A expenses decreased to 23.5% compared to 23.9% in fiscal 2021, primarily due to lower marketing expenses and leverage of incentive compensation due to higher sales, partially offset by deleverage of corporate overhead due to strategic investments and deleverage of store payroll and benefits due to wage investments.\n\nOperating income increased 26.3% to $1.6 billion, or 16.1% of net sales, compared to $1.3 billion, or 15.0% of net sales, in fiscal 2021.\n\nThe tax rate increased to 24.4% compared to 23.9% in fiscal 2021."
+        },
+        {
+          "page": 1,
+          "section": "For the Fourth Quarter of Fiscal 2022",
+          "content_type": "text",
+          "text": "For the Fourth Quarter of Fiscal 2022\n\nNet sales increased 18.2% to $3.2 billion compared to $2.7 billion in the fourth quarter of fiscal 2021 primarily due to the favorable impact from the continued resilience of the beauty category, retail price increases, and the impact of new brands and product innovation compared to the fourth quarter of fiscal 2021."
+        }
+      ],
+      "evidence_retrieved": true,
+      "citation_supported": false,
+      "answer_correct": false,
+      "judged_by": "rule",
+      "judge_reason": "No answer was produced."
+    },
+    {
+      "question_id": "financebench_id_00606",
+      "split": "dev",
+      "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+      "company": "Ulta Beauty",
+      "question_type": "novel-generated",
+      "question": "Did Ulta Beauty's wages expense as a percent of net sales increase or decrease in FY2023?",
+      "expected_answer": "Wages expense as a percent of net sales increased in FY2023. The answer here assumes FY2023 refers to the 12 months ended on January 28, 2023 (although the company refers to this period as its fiscal 2022.",
+      "expected_evidence_pages": [
+        2
+      ],
+      "error": null,
+      "calculation": null,
+      "served_model": "gemini-3.5-flash-lite",
+      "latency_seconds": 2.49,
+      "generated_answer": "I don\u2019t know based on the information in the selected report.",
+      "retrieved_pages": [
+        1,
+        2
+      ],
+      "cited_pages": [],
+      "retrieved_passages": [
+        {
+          "page": 1,
+          "section": "Net Income of $340.8 Million or $6.68 Per Diluted Share",
+          "content_type": "text",
+          "text": "\"Ulta Beauty's strong fourth quarter results punctuate an exceptional year with record sales, profitability, and member growth, reflecting robust demand and best-in-class execution,\" said Dave Kimbell, chief executive officer. \"For the first time in our 33-year history, Ulta Beauty's annual revenue surpassed ten billion dollars, our annual net income exceeded one billion dollars, and we exceeded 40 million Ultamate Rewards members. These milestone achievements demonstrate the power of Ulta Beauty's highly differentiated model, the health of the growing beauty category, and our winning culture and outstanding teams.\"\n\nKimbell continued, \"As we move into fiscal 2023, we remain optimistic about the strength and resiliency of the beauty category, and I am excited about the opportunities ahead to continue to expand our leadership position, capture market share gains, and drive long term value for all our stakeholders.\""
+        },
+        {
+          "page": 1,
+          "section": "For the Fourth Quarter of Fiscal 2022",
+          "content_type": "text",
+          "text": "For the Fourth Quarter of Fiscal 2022\n\nNet sales increased 18.2% to $3.2 billion compared to $2.7 billion in the fourth quarter of fiscal 2021 primarily due to the favorable impact from the continued resilience of the beauty category, retail price increases, and the impact of new brands and product innovation compared to the fourth quarter of fiscal 2021."
+        },
+        {
+          "page": 2,
+          "section": "For the Full Year of Fiscal 2022",
+          "content_type": "text",
+          "text": "For the Full Year of Fiscal 2022\n\nNet sales increased 18.3% to $10.2 billion compared to $8.6 billion in fiscal 2021, primarily due to the favorable impact from the continued resilience of the beauty category, retail price increases, the impact of new brands and product innovation, increased social occasions, and fewer COVID-19 limitations compared to fiscal 2021.\n\nComparable sales increased 15.6% compared to an increase of 37.9% in fiscal 2021, driven by a 10.8% increase in transactions and a 4.3% increase in average ticket."
+        },
+        {
+          "page": 2,
+          "section": "For the Fourth Quarter of Fiscal 2022",
+          "content_type": "text",
+          "text": "Gross profit increased 18.0% to $1.2 billion compared to $1.0 billion in the fourth quarter of fiscal 2021. As a percentage of net sales, gross profit of 37.6% was flat compared to the fourth quarter of fiscal 2021, primarily due to leverage of fixed costs, favorable channel mix shifts, and strong growth in other revenue, offset by higher inventory shrink.\n\nSelling, general and administrative (SG&A) expenses increased 17.3% to $762.7 million compared to $650.0 million in the fourth quarter of fiscal 2021. As a percentage of net sales, SG&A expenses decreased to 23.6% compared to 23.8% in the fourth quarter of fiscal 2021, primarily due to leverage of marketing expenses and incentive compensation due to higher sales, partially offset by deleverage of store payroll and benefits due to wage investments and deleverage in corporate overhead due to strategic investments.\n\nOperating income increased 19.2% to $447.6 million, or 13.9% of net sales, compared to $375.6 million, or 13.8% of net sales, in the fourth quarter of fiscal 2021."
+        },
+        {
+          "page": 2,
+          "section": "For the Full Year of Fiscal 2022",
+          "content_type": "text",
+          "text": "Gross profit increased 20.1% to $4.0 billion compared to $3.4 billion in fiscal 2021. As a percentage of net sales, gross profit increased to 39.6% compared to 39.0% in fiscal 2021, primarily due to leverage of fixed costs, strong growth in other revenue, and favorable channel mix shifts, partially offset by higher inventory shrink and lower merchandise margin.\n\nSG&A expenses increased 16.2% to $2.4 billion compared to $2.1 billion in fiscal 2021. As a percentage of net sales, SG&A expenses decreased to 23.5% compared to 23.9% in fiscal 2021, primarily due to lower marketing expenses and leverage of incentive compensation due to higher sales, partially offset by deleverage of corporate overhead due to strategic investments and deleverage of store payroll and benefits due to wage investments.\n\nOperating income increased 26.3% to $1.6 billion, or 16.1% of net sales, compared to $1.3 billion, or 15.0% of net sales, in fiscal 2021."
+        },
+        {
+          "page": 1,
+          "section": "Net Income of $340.8 Million or $6.68 Per Diluted Share",
+          "content_type": "text",
+          "text": "Net Income of $340.8 Million or $6.68 Per Diluted Share\n\nBOLINGBROOK, Ill.--(BUSINESS WIRE)-- Ulta Beauty, Inc. (NASDAQ: ULTA) today announced financial results for the thirteen-week period (\"fourth quarter\") and fifty-two-week period (\"fiscal year\") ended January 28, 2023 compared to the same periods ended January 29, 2022."
+        },
+        {
+          "page": 2,
+          "section": "For the Fourth Quarter of Fiscal 2022",
+          "content_type": "text",
+          "text": "Selling, general and administrative (SG&A) expenses increased 17.3% to $762.7 million compared to $650.0 million in the fourth quarter of fiscal 2021. As a percentage of net sales, SG&A expenses decreased to 23.6% compared to 23.8% in the fourth quarter of fiscal 2021, primarily due to leverage of marketing expenses and incentive compensation due to higher sales, partially offset by deleverage of store payroll and benefits due to wage investments and deleverage in corporate overhead due to strategic investments.\n\nOperating income increased 19.2% to $447.6 million, or 13.9% of net sales, compared to $375.6 million, or 13.8% of net sales, in the fourth quarter of fiscal 2021.\n\nThe tax rate increased to 24.6% compared to 22.9% in the fourth quarter of fiscal 2021."
+        },
+        {
+          "page": 2,
+          "section": "For the Full Year of Fiscal 2022",
+          "content_type": "text",
+          "text": "SG&A expenses increased 16.2% to $2.4 billion compared to $2.1 billion in fiscal 2021. As a percentage of net sales, SG&A expenses decreased to 23.5% compared to 23.9% in fiscal 2021, primarily due to lower marketing expenses and leverage of incentive compensation due to higher sales, partially offset by deleverage of corporate overhead due to strategic investments and deleverage of store payroll and benefits due to wage investments.\n\nOperating income increased 26.3% to $1.6 billion, or 16.1% of net sales, compared to $1.3 billion, or 15.0% of net sales, in fiscal 2021.\n\nThe tax rate increased to 24.4% compared to 23.9% in fiscal 2021."
+        }
+      ],
+      "evidence_retrieved": true,
+      "citation_supported": false,
+      "answer_correct": false,
+      "judged_by": "rule",
+      "judge_reason": "No answer was produced."
+    },
+    {
+      "question_id": "financebench_id_00438",
+      "split": "dev",
+      "doc_name": "ADOBE_2022_10K",
+      "company": "Adobe",
+      "question_type": "domain-relevant",
+      "question": "Does Adobe have an improving operating margin profile as of FY2022? If operating margin is not a useful metric for a company like this, then state that and explain why.",
+      "expected_answer": "No the operating margins of Adobe have recently declined from 36.8% in FY 2021 to 34.6% in FY2022. A drop by 2.2% in a year.",
+      "expected_evidence_pages": [
+        54
+      ],
+      "error": null,
+      "calculation": null,
+      "served_model": "gemini-3.5-flash-lite",
+      "latency_seconds": 1.47,
+      "generated_answer": "I don\u2019t know based on the information in the selected report.",
+      "retrieved_pages": [
+        20,
+        23,
+        29,
+        33,
+        40,
+        45,
+        64,
+        82
+      ],
+      "cited_pages": [],
+      "retrieved_passages": [
+        {
+          "page": 64,
+          "section": "Segment Information",
+          "content_type": "text",
+          "text": "We report segment information based on the \"management\" approach. The management approach designates the internal reporting used by management for making decisions and assessing performance as the source of our reportable segments.\n\nOur Chief Executive Officer, the chief operating decision maker, reviews revenue and gross margin information for each of our reportable segments, but does not review operating expenses on a segment by segment basis. In addition, with the exception of goodwill, we do not identify or allocate our assets by the reportable segments.\n\nOur business is organized into the following reportable segments:"
+        },
+        {
+          "page": 20,
+          "section": "Risks Related to Our Ability to Grow Our Business",
+          "content_type": "text",
+          "text": "Risks Related to Our Ability to Grow Our Business\n\nThe markets in which we participate are intensely competitive, and if we cannot continue to develop, acquire, market and offer new products and services or enhancements to existing products and services that meet customer requirements, our operating results could suffer.\n\nThe markets for our products and services are characterized by intense competition, new industry standards, evolving distribution models, limited barriers to entry, new technology developments, short product life cycles, customer price sensitivity, global market conditions and frequent product introductions (including alternatives with limited functionality available at lower costs or free of charge). Any of these factors could create downward pressure on pricing and gross margins and could adversely affect our renewal and upsell and cross-sell rates, as well as our ability to attract new customers."
+        },
+        {
+          "page": 82,
+          "section": "Summary of Performance Shares",
+          "content_type": "text",
+          "text": "_________________________________________\n\n(1) The aggregate fair value is calculated using the closing stock price as of December 2, 2022 of $341.53."
+        },
+        {
+          "page": 23,
+          "section": "Table of Contents",
+          "content_type": "text",
+          "text": "Table of Contents\n\ndevelopment of new approaches and processes to provide attribution or remuneration to content creators and building systems that enable creatives to have greater control over the use of their work in the development of AI, which may be costly and could impact our profit margin if we decide to expand generative AI into all our product offerings. Developing, testing, and deploying AI systems may also increase the cost profile of our offerings due to the nature of the computing costs involved in such systems."
+        },
+        {
+          "page": 45,
+          "section": "Non-Operating Income (Expense), Net",
+          "content_type": "text",
+          "text": "(*) Percentage is less than 1%.\n\n(**) Percentage is not meaningful."
+        },
+        {
+          "page": 40,
+          "section": "Financial Performance Summary for Fiscal 2022",
+          "content_type": "text",
+          "text": "Cost of revenue of $2.17 billion increased by $300 million, or 16%, during fiscal 2022, from $1.87 billion in fiscal 2021 primarily due to increases in hosting services and data center costs, as well as increases in base and incentive compensation and related benefits costs.\n\nOperating expenses of $9.34 billion increased by $1.23 billion, or 15%, during fiscal 2022, from $8.12 billion in fiscal 2021 primarily due to increases in base and incentive compensation and related benefits costs, as well as increased marketing spend.\n\nCash flows from operations of $7.84 billion during fiscal 2022 increased by $608 million, or 8%, from $7.23 billion in fiscal 2021 primarily due to higher net income after adjustment for non-cash items."
+        },
+        {
+          "page": 33,
+          "section": "Revenue, margin or earnings shortfalls or the volatility of the market generally may cause the market price of our stock to decline.",
+          "content_type": "text",
+          "text": "shortfalls in, or changes in expectations about, our revenue, margins, earnings, Annualized Recurring Revenue (\"ARR\"), sales of our Digital Experience offerings or other key performance metrics;\n\nchanges in estimates or recommendations by securities analysts;\n\nwhether our results meet analysts' expectations;"
+        },
+        {
+          "page": 29,
+          "section": "Changes in accounting principles or interpretations thereof could have a significant impact on our financial position and results of operations.",
+          "content_type": "text",
+          "text": "Changes resulting from these new standards may result in materially different financial results and may require that we change how we process, analyze and report financial information and that we change financial reporting controls. For additional information regarding new standards that may have significant impact to our consolidated financial statements, see the section titled \"Recent Accounting Pronouncements Not Yet Effective\" in Note 1 of our Notes to Consolidated Financial Statements.\n\nSuch changes in accounting principles may have an adverse effect on our business, financial position and results of operations, or cause an adverse deviation from our revenue and profitability targets, which may negatively impact our financial results."
+        }
+      ],
+      "evidence_retrieved": false,
+      "citation_supported": false,
+      "answer_correct": false,
+      "judged_by": "rule",
+      "judge_reason": "No answer was produced."
+    },
+    {
+      "question_id": "financebench_id_00591",
+      "split": "dev",
+      "doc_name": "ADOBE_2022_10K",
+      "company": "Adobe",
+      "question_type": "novel-generated",
+      "question": "Does Adobe have an improving Free cashflow conversion as of FY2022?",
+      "expected_answer": "Yes, the FCF conversion (using net income as the denominator) for Adobe has improved by ~13% from 143% in 2021 to 156% in 2022",
+      "expected_evidence_pages": [
+        57
+      ],
+      "error": null,
+      "calculation": null,
+      "served_model": "gemini-3.5-flash-lite",
+      "latency_seconds": 6.61,
+      "generated_answer": "I don\u2019t know based on the information in the selected report.",
+      "retrieved_pages": [
+        3,
+        6,
+        10,
+        12,
+        13,
+        15,
+        40
+      ],
+      "cited_pages": [],
+      "retrieved_passages": [
+        {
+          "page": 6,
+          "section": "Table of Contents",
+          "content_type": "text",
+          "text": "Table of Contents\n\nsubscriptions to point products. To better serve our current users and potential users, we offer free and premium levels for certain applications, such as Adobe Express, and targeted packages and suites, such as our Photography Plan and Substance 3D Collection. We use our data-driven operating model and product-led growth strategy to optimize conversion of our users of free apps and trials to paid subscribers. Our collaboration tools and services help us to further expand our universe of customers beyond creative professionals to other stakeholders who use our products for review and approval, copywriting, social media marketing or other social content. We utilize channel partners to target mid-size creative customers with our Creative Cloud for teams offering. Our direct sales force is focused on building relationships with our largest customers and driving adoption of our Creative Cloud for enterprise offering. Overall, our strategy with Creative Cloud is designed to enable us to increase our revenue with existing users, attract new customers and grow a recurring and predictable revenue stream that is recognized ratably.\n\nIn our Adobe Document Cloud business, w"
+        },
+        {
+          "page": 13,
+          "section": "Adobe Commerce",
+          "content_type": "text",
+          "text": "Adobe Commerce\n\nAdobe Commerce offers a highly customizable, end-to-end platform to manage, personalize and optimize the commerce experience for physical and digital goods across every touchpoint by bringing together digital commerce, order management and predictive intelligence to enable engaging shopping experiences across B2C, B2B and direct-to-consumer. Based on an open-source ecosystem with thousands of third-party extensions, Adobe Commerce extends beyond the web shopping cart to shoppable experiences, with actionable data analysis and automated back-end workflows, native integrations with other Adobe products, such as Analytics, Target, Experience Manager and Creative Cloud and the capability to be scalable and extensible."
+        },
+        {
+          "page": 12,
+          "section": "Adobe Analytics",
+          "content_type": "text",
+          "text": "Adobe Analytics\n\nAdobe Analytics helps our customers create a holistic view of their business by turning customer interactions into actionable insights. Driven by AI and machine learning, Adobe Analytics collects, organizes and structures vast streams of data from virtually any channel, including streaming web data, to deliver real-time insights that are easy for users to process, analyze and share to quickly identify problems and opportunities and to drive conversion and relevant customer experiences. Our customers can use these analytics to continuously improve marketing activities and better direct their marketing spend. Our Analysis Workspace features a drag-and-drop interface that allows customers to craft an analysis, add visualizations so they can bring data to life, curate a dataset and share and schedule projects across their organization, among other features."
+        },
+        {
+          "page": 40,
+          "section": "Financial Performance Summary for Fiscal 2022",
+          "content_type": "text",
+          "text": "Operating expenses of $9.34 billion increased by $1.23 billion, or 15%, during fiscal 2022, from $8.12 billion in fiscal 2021 primarily due to increases in base and incentive compensation and related benefits costs, as well as increased marketing spend.\n\nCash flows from operations of $7.84 billion during fiscal 2022 increased by $608 million, or 8%, from $7.23 billion in fiscal 2021 primarily due to higher net income after adjustment for non-cash items."
+        },
+        {
+          "page": 15,
+          "section": "Digital Learning Services",
+          "content_type": "text",
+          "text": "Digital Learning Services\n\nAdobe Customer Solutions offers a comprehensive portfolio of learning and enablement services to assist our customer and partner teams in the use of our products, including those within Digital Experience, Digital Media and other legacy products and solutions. Our training portfolio includes a large number of free online self-service learning options on www.training.adobe.com. Adobe Digital Learning Services also has an extensive portfolio of fee-based learning programs including a wide range of traditional classroom, virtual and on-demand training and certifications delivered by our team of training professionals and partners across the globe.\n\nThese core offerings are complemented by our custom learning services, which support our largest enterprise customers and their unique requirements. Solution-specific skills assessments help our enterprise customers objectively assess the knowledge and competencies within their marketing teams and tailor their learning priorities accordingly."
+        },
+        {
+          "page": 10,
+          "section": "Adobe Stock",
+          "content_type": "text",
+          "text": "Adobe Stock\n\nAdobe Stock provides designers and businesses with access to millions of high-quality, curated, royalty-free photos, vectors, illustrations, videos, templates, audio and 3D assets, for all of their creative projects. Adobe Stock is built into our Creative Cloud apps, including Photoshop, Illustrator and InDesign, enabling users to search, browse and add assets to their Creative Cloud Libraries and instantly access them across all connected devices. Adobe Stock assets include free and paid collections and may be licensed directly within Adobe's desktop apps, through stock.adobe.com or as a multi-asset subscription."
+        },
+        {
+          "page": 3,
+          "section": "OVERVIEW",
+          "content_type": "text",
+          "text": "We market our products and services directly to enterprise customers through our sales force and local field offices. We license our products to end users through app stores and our own website at www.adobe.com. We offer many of our products via a Software-as-a-Service (\"SaaS\") model or a managed services model (both of which are referred to as hosted or cloudbased) as well as through term subscription and pay-per-use models. We also distribute certain products and services through a network of distributors, value-added resellers (\"VARs\"), systems integrators (\"SIs\"), independent software vendors (\"ISVs\"), retailers, software developers and original equipment manufacturers (\"OEMs\"). In addition, we license our technology to hardware manufacturers, software developers and service providers for use in their products and solutions. Our products run on desktop and laptop computers, smartphones, tablets, other devices and the web, depending on the product. We have operations in the Americas; Europe, Middle East and Africa (\"EMEA\"); and Asia-Pacific (\"APAC\").\n\nAdobe was originally incorporated in California in October 1983 and was reincorporated in Delaware in May 1997. Our executive off"
+        },
+        {
+          "page": 10,
+          "section": "Adobe Express",
+          "content_type": "text",
+          "text": "Adobe Express\n\nAdobe Express is our web-native platform and mobile app directed towards first-time creators and communicators that enables easy-to-use, efficient content creation, featuring guided tools, one-click solutions for quick projects, simple drag and drop functions, collaboration tools, thousands of templates and access to more than 20,000 fonts and the entire Adobe Stock photo collection. We recently launched the new Content Scheduler feature in Adobe Express, which allows creators to plan, schedule, preview and publish social media content across multiple platforms all from one place. Adobe Express includes both free and premium features."
+        }
+      ],
+      "evidence_retrieved": false,
+      "citation_supported": false,
+      "answer_correct": false,
+      "judged_by": "rule",
+      "judge_reason": "No answer was produced."
+    },
+    {
+      "question_id": "financebench_id_00807",
+      "split": "dev",
+      "doc_name": "3M_2023Q2_10Q",
+      "company": "3M",
+      "question_type": "domain-relevant",
+      "question": "Does 3M have a reasonably healthy liquidity profile based on its quick ratio for Q2 of FY2023? If the quick ratio is not relevant to measure liquidity, please state that and explain why.",
+      "expected_answer": "No. The quick ratio for 3M was 0.96 by Jun'23 close, which needs a bit of an improvement to touch the 1x mark",
+      "expected_evidence_pages": [
+        5
+      ],
+      "error": null,
+      "calculation": null,
+      "served_model": "gemini-3.5-flash-lite",
+      "latency_seconds": 1.85,
+      "generated_answer": "I don\u2019t know based on the information in the selected report.",
+      "retrieved_pages": [
+        26,
+        54,
+        57,
+        70,
+        71,
+        83
+      ],
+      "cited_pages": [],
+      "retrieved_passages": [
+        {
+          "page": 70,
+          "section": "FINANCIAL CONDITION AND LIQUIDITY",
+          "content_type": "text",
+          "text": "The strength and stability of 3M's business model and strong free cash flow capability, together with proven capital markets access, provide financial flexibility to deploy capital in accordance with the Company's stated priorities and meet needs associated with contractual commitments and other obligations. Investing in 3M's business to drive organic growth and deliver strong returns on invested capital remains the first priority for capital deployment. This includes research and development, capital expenditures, and commercialization capability. The Company also continues to actively manage its portfolio through acquisitions and divestitures to maximize value for shareholders. 3M expects to continue returning cash to shareholders through dividends and share repurchases. To fund cash needs in the United States, the Company relies on ongoing cash flow from U.S. operations, access to capital markets and repatriation of the earnings of its foreign affiliates that are not considered to be permanently reinvested. For those international earnings still considered to be reinvested indefinitely, the Company currently has no plans or intentions to repatriate these funds for U.S. operation"
+        },
+        {
+          "page": 71,
+          "section": "Balance Sheet:",
+          "content_type": "text",
+          "text": "Balance Sheet:\n\n3M's strong balance sheet and liquidity provide the Company with significant flexibility to fund its numerous opportunities going forward. The Company will continue to invest in its operations to drive growth, including continual review of acquisition opportunities.\n\nThe Company uses working capital measures that place emphasis and focus on certain working capital assets, such as accounts receivable and inventory activity."
+        },
+        {
+          "page": 70,
+          "section": "Total debt:",
+          "content_type": "text",
+          "text": "Total debt:\n\nThe strength of 3M's credit profile and significant ongoing cash flows provide 3M proven access to capital markets. Additionally, the Company's debt maturity profile is staggered to help ensure refinancing needs in any given year are reasonable in proportion to the total portfolio. As of June 2023, 3M has a credit rating of A2, negative outlook from Moody's Investors Service, and a credit rating of A-, CreditWatch negative from S&P Global Ratings.\n\nThe Company's total debt at June 30, 2023 was consistent when compared to December 31, 2022 as maturities of $1.8 billion of fixed-rate notes were offset by issuances of commercial paper of $1.8 billion. For discussion of repayments of and proceeds from debt refer to the following Cash Flows from Financing Activities section."
+        },
+        {
+          "page": 83,
+          "section": "Risks Related to Financial and Capital Markets and Tax Matters",
+          "content_type": "text",
+          "text": "* Change in the Company's credit ratings could increase cost of funding.\n\nThe Company's credit ratings are important to 3M's cost of capital. The major rating agencies routinely evaluate the Company's credit profile and assign debt ratings to 3M. This evaluation is based on a number of factors, which include financial strength, business and financial risk, as well as transparency with rating agencies and timeliness of financial reporting. The Company's credit ratings have served to lower 3M's borrowing costs and facilitate access to a variety of lenders. As of June 2023, 3M has a credit rating of A2, negative outlook from Moody's Investors Service, and a credit rating of A-, CreditWatch negative from S&P Global Ratings. Moody's Investor Service downgraded the Company's credit rating from A1 to A2, and S&P Global Ratings downgraded the Company's credit rating from A to A- (and downgraded the Company's short-term credit rating from A-2 to A-1), in connection with the Company's announcement of the Settlement. The addition of further leverage to the Company's capital structure could impact 3M's credit ratings in the future. Failure to maintain strong investment grade ratings and furthe"
+        },
+        {
+          "page": 54,
+          "section": "OVERVIEW",
+          "content_type": "text",
+          "text": "OVERVIEW\n\n3M is a diversified global manufacturer, technology innovator and marketer of a wide variety of products and services. Effective in the first quarter of 2023, 3M made the following changes:\n\nChanges in measure of segment operating performance and segment composition used by 3M's chief operating decision maker-impacting 3M's disclosed measure of segment profit/loss (business segment operating income (loss))-and realignment of 3M's Consumer business segment from four divisions to three divisions. See additional information in Note 15. 3M's disclosed disaggregated revenue was also updated as a result of these changes. See additional information in Note 2."
+        },
+        {
+          "page": 26,
+          "section": "NOTE 13. Fair Value Measurements",
+          "content_type": "text",
+          "text": "NOTE 13. Fair Value Measurements\n\n3M follows ASC 820, Fair Value Measurements and Disclosures, with respect to assets and liabilities that are measured at fair value on a recurring basis and nonrecurring basis.\n\nIn addition to the information above, refer to Note 15 to the Consolidated Financial Statements in 3M's 2022 Annual Report on Form 10-K for a qualitative discussion of the assets and liabilities that are measured at fair value on a recurring and nonrecurring basis, a description of the valuation methodologies used by 3M, and categorization within the valuation framework of ASC 820."
+        },
+        {
+          "page": 71,
+          "section": "Net Debt (non-GAAP measure):",
+          "content_type": "text",
+          "text": "Net Debt (non-GAAP measure):\n\nNet debt is not defined under U.S. GAAP and may not be computed the same as similarly titled measures used by other companies. The Company defines net debt as total debt less the total of cash, cash equivalents and current and long-term marketable securities. 3M believes net debt is meaningful to investors as 3M considers net debt and its components to be important indicators of liquidity and financial position. The following table provides net debt as of June 30, 2023 and December 31, 2022."
+        },
+        {
+          "page": 57,
+          "section": "Certain amounts adjusted for special items - (non-GAAP measures):",
+          "content_type": "text",
+          "text": "In 2023, 3M changed certain of its non-GAAP measures by adjusting for the results of manufactured PFAS products in arriving at results, adjusted for special items. In the fourth quarter of 2022, 3M recorded a charge for PFAS manufacturing exit costs and included it as an adjustment in arriving at results, adjusted for special items. The 2023 nonGAAP measure change involved expanding the extent of adjustment to include the sales and estimates of income (including exit costs) and associated activity regarding manufactured PFAS products that 3M plans to exit by the end of 2025. The information herein reflects the impacts of these changes for all periods presented.\n\nThis document contains measures for which 3M provides the reported GAAP measure and a non-GAAP measure adjusted for special items. These measures and reasons 3M believes they are useful to investors (and, as applicable, used by 3M) include:"
+        }
+      ],
+      "evidence_retrieved": false,
+      "citation_supported": false,
+      "answer_correct": false,
+      "judged_by": "rule",
+      "judge_reason": "No answer was produced."
+    },
+    {
+      "question_id": "financebench_id_00941",
+      "split": "dev",
+      "doc_name": "3M_2023Q2_10Q",
+      "company": "3M",
+      "question_type": "domain-relevant",
+      "question": "Which debt securities are registered to trade on a national securities exchange under 3M's name as of Q2 of 2023?",
+      "expected_answer": "Following debt securities registered under 3M's name are listed to trade on the New York Stock Exchange:\n-1.500% Notes due 2026 (Trading Symbol: MMM26)\n-1.750% Notes due 2030 (Trading Symbol: MMM30)\n-1.500% Notes due 2031 (Trading Symbol: MMM31)",
+      "expected_evidence_pages": [
+        1
+      ],
+      "error": null,
+      "calculation": null,
+      "served_model": "gemini-3.5-flash-lite",
+      "latency_seconds": 2.17,
+      "generated_answer": "As of Q2 of 2023, the debt securities registered to trade on a national securities exchange under 3M's name include the 1.500% Notes due 2026, the 1.750% Notes due 2030, and the 1.500% Notes due 2031.",
+      "retrieved_pages": [
+        1,
+        18,
+        19,
+        70,
+        71,
+        73
+      ],
+      "cited_pages": [
+        1
+      ],
+      "retrieved_passages": [
+        {
+          "page": 70,
+          "section": "Total debt:",
+          "content_type": "text",
+          "text": "In July 2017, the United Kingdom's Financial Conduct Authority announced that it would no longer require banks to submit rates for the London InterBank Offered Rate (\"LIBOR\") after 2021. In November 2020, the ICE Benchmark Administration (IBA), LIBOR's administrator, proposed extending the publication of USD LIBOR through June 2023. Subsequently, in March of 2021, IBA ceased publication of certain LIBOR rates after December 31, 2021. USD LIBOR rates that did not cease on December 31, 2021 will continue to be published through June 30, 2023, and certain USD LIBOR rates subject to a synthetic methodology will continue to be published until September 2024. The Company anticipates its debt securities, bank facilities, and derivative instruments that previously utilized LIBOR as the reference rate will transition to the Secured Overnight Financing Rate, or SOFR, as a reference rate as necessary.\n\nEffective February 8, 2023, the Company updated its \"well-known seasoned issuer\" (WKSI) shelf registration statement, which registers an indeterminate amount of debt or equity securities for future issuance and sale. This replaced 3M's previous shelf registration dated February 10, 2020. In May"
+        },
+        {
+          "page": 71,
+          "section": "Net Debt (non-GAAP measure):",
+          "content_type": "text",
+          "text": "Net Debt (non-GAAP measure):\n\nNet debt is not defined under U.S. GAAP and may not be computed the same as similarly titled measures used by other companies. The Company defines net debt as total debt less the total of cash, cash equivalents and current and long-term marketable securities. 3M believes net debt is meaningful to investors as 3M considers net debt and its components to be important indicators of liquidity and financial position. The following table provides net debt as of June 30, 2023 and December 31, 2022."
+        },
+        {
+          "page": 71,
+          "section": "Cash, cash equivalents and marketable securities:",
+          "content_type": "text",
+          "text": "Cash, cash equivalents and marketable securities:\n\nAt June 30, 2023, 3M had $4.3 billion of cash, cash equivalents and marketable securities, of which approximately $3.2 billion was held by the Company's foreign subsidiaries and approximately $1.1 billion was held in the United States. These balances are invested in bank instruments and other high-quality fixed income securities. At December 31, 2022, 3M had $3.9 billion of cash, cash equivalents and marketable securities, of which approximately $2.7 billion was held by the Company's foreign subsidiaries and $1.2 billion was held by the United States. The increase from December 31, 2022 primarily resulted from cash flow from operations."
+        },
+        {
+          "page": 19,
+          "section": "NOTE 10. Long-Term Debt and Short-Term Borrowings",
+          "content_type": "text",
+          "text": "In February 2023, 3M repaid $500 million aggregate principal amount of fixed-rate registered notes that matured. In March 2023, 3M repaid $650 million aggregate principal amount of fixed-rate medium-term notes that matured. In May 2023, 3M repaid 600 million euros aggregate principal amount of fixed-rate medium-term notes that matured.\n\n2022 issuances, maturities, and extinguishments of short- and long-term debt are described in Note 12 to the Consolidated Financial Statements in 3M's 2022 Annual Report on Form 10-K.\n\nThe Company had $1.8 billion in commercial paper outstanding at June 30, 2023, compared to no commercial paper outstanding as of December 31, 2022."
+        },
+        {
+          "page": 73,
+          "section": "Cash Flows from Financing Activities:",
+          "content_type": "text",
+          "text": "Total debt was approximately $16.0 billion at June 30, 2023 and $15.9 billion at December 31, 2022. During the first six months of 2023, maturities of $1.8 billion of fixed-rate notes were offset by issuances of commercial paper of $1.8 billion. The Company had $1.8 billion in commercial paper outstanding at June 30, 2023, compared to no commercial paper outstanding as of December 31, 2022. Net commercial paper issuances in addition to repayments and borrowings by international subsidiaries are largely reflected in \"Proceeds from debt (maturities greater than 90 days)\" in the preceding table. 3M's primary short-term liquidity needs are met through cash on hand and U.S. commercial paper issuances. 2022 issuances, maturities, and extinguishments of short-and long-term debt are described in Note 10 to the Consolidated Financial Statements in 3M's 2022 Annual Report on Form 10-K.\n\nRepurchases of common stock are made to support the Company's stock-based employee compensation plans and for other corporate purposes. In the first six months of 2023, the Company purchased $29 million of its own stock. For more information, refer to the table titled \"Issuer Purchases of Equity Securities\" i"
+        },
+        {
+          "page": 70,
+          "section": "Total debt:",
+          "content_type": "text",
+          "text": "Total debt:\n\nThe strength of 3M's credit profile and significant ongoing cash flows provide 3M proven access to capital markets. Additionally, the Company's debt maturity profile is staggered to help ensure refinancing needs in any given year are reasonable in proportion to the total portfolio. As of June 2023, 3M has a credit rating of A2, negative outlook from Moody's Investors Service, and a credit rating of A-, CreditWatch negative from S&P Global Ratings.\n\nThe Company's total debt at June 30, 2023 was consistent when compared to December 31, 2022 as maturities of $1.8 billion of fixed-rate notes were offset by issuances of commercial paper of $1.8 billion. For discussion of repayments of and proceeds from debt refer to the following Cash Flows from Financing Activities section."
+        },
+        {
+          "page": 1,
+          "section": "Not Applicable",
+          "content_type": "table",
+          "text": "Not Applicable\n\n(Former Name or Former Address, if Changed Since Last Report)\n\n| Title of each class                    | Trading Symbol(s)   | Name of each exchange on which registered   |\n|----------------------------------------|---------------------|---------------------------------------------|\n| Common Stock, Par Value $.01 Per Share | MMM                 | New York Stock Exchange                     |\n|                                        | MMM                 | Chicago Stock Exchange, Inc.                |\n| 1.500% Notes due 2026                  | MMM26               | New York Stock Exchange                     |\n| 1.750% Notes due 2030                  | MMM30               | New York Stock Exchange                     |\n| 1.500% Notes due 2031                  | MMM31               | New York Stock Exchange                     |"
+        },
+        {
+          "page": 18,
+          "section": "NOTE 9. Marketable Securities",
+          "content_type": "table",
+          "text": "NOTE 9. Marketable Securities\n\nThe Company invests in asset-backed securities, certificates of deposit/time deposits, commercial paper, and other securities. The following is a summary of amounts recorded on the Consolidated Balance Sheet for marketable securities (current and non-current).\n\n| (Millions)                            | June 30, 2023   | December 31, 2022   |\n|---------------------------------------|-----------------|---------------------|\n| Commercial paper                      | $ 10            | $ 213               |\n| Certificates of deposit/time deposits | 42              | 21                  |\n| U.S. municipal securities             | 4               | 4                   |\n| Current marketable securities         | 56              | 238                 |\n| U.S. municipal securities             | 23              | 23                  |\n| Non-current marketable securities     | 23              | 23                  |\n| Total marketable securities           | $ 79            | $ 261               |"
+        }
+      ],
+      "evidence_retrieved": true,
+      "citation_supported": true,
+      "answer_correct": true,
+      "judged_by": "automated judge (gemini-3.1-flash-lite)",
+      "judge_reason": "The candidate correctly identified all three debt securities listed in the reference answer."
+    },
+    {
+      "question_id": "financebench_id_01858",
+      "split": "dev",
+      "doc_name": "3M_2023Q2_10Q",
+      "company": "3M",
+      "question_type": "novel-generated",
+      "question": "Does 3M maintain a stable trend of dividend distribution?",
+      "expected_answer": "Yes, not only they distribute the dividends on a routine basis, 3M has also been increasing the per share dividend for consecutive 65 years",
+      "expected_evidence_pages": [
+        62
+      ],
+      "error": null,
+      "calculation": null,
+      "served_model": "gemini-3.5-flash-lite",
+      "latency_seconds": 2.08,
+      "generated_answer": "Yes, 3M maintains a stable trend of dividend distribution, having paid dividends since 1916. In February 2023, the Board of Directors declared a first-quarter dividend of $1.50 per share (a 1 percent increase, marking the 65th consecutive year of dividend increases), and in May 2023, declared a second-quarter dividend of $1.50 per share.",
+      "retrieved_pages": [
+        54,
+        62,
+        70,
+        71,
+        73,
+        83
+      ],
+      "cited_pages": [
+        62,
+        73
+      ],
+      "retrieved_passages": [
+        {
+          "page": 70,
+          "section": "FINANCIAL CONDITION AND LIQUIDITY",
+          "content_type": "text",
+          "text": "FINANCIAL CONDITION AND LIQUIDITY\n\nThe strength and stability of 3M's business model and strong free cash flow capability, together with proven capital markets access, provide financial flexibility to deploy capital in accordance with the Company's stated priorities and meet needs associated with contractual commitments and other obligations. Investing in 3M's business to drive organic growth and deliver strong returns on invested capital remains the first priority for capital deployment. This includes research and development, capital expenditures, and commercialization capability. The Company also continues to actively manage its portfolio through acquisitions and divestitures to maximize value for shareholders. 3M expects to continue returning cash to shareholders through dividends and share repurchases. To fund cash needs in the United States, the Company relies on ongoing cash flow from U.S. operations, access to capital markets and repatriation of the earnings of its foreign affiliates that are not considered to be permanently reinvested. For those international earnings still considered to be reinvested indefinitely, the Company currently has no plans or intentions to repatr"
+        },
+        {
+          "page": 73,
+          "section": "Cash Flows from Financing Activities:",
+          "content_type": "text",
+          "text": "Repurchases of common stock are made to support the Company's stock-based employee compensation plans and for other corporate purposes. In the first six months of 2023, the Company purchased $29 million of its own stock. For more information, refer to the table titled \"Issuer Purchases of Equity Securities\" in Part II, Item 2. The Company does not utilize derivative instruments linked to the Company's stock.\n\n3M has paid dividends since 1916. In February 2023, 3M's Board of Directors declared a first-quarter 2023 dividend of $1.50 per share, an increase of 1 percent. This is equivalent to an annual dividend of $6.00 per share and marked the 65th consecutive year of dividend increases. In May 2023, 3M's Board of Directors declared a secondquarter 2023 dividend of $1.50 per share.\n\nOther cash flows from financing activities may include various other items, such as cash paid associated with certain derivative instruments, distributions to or sales of noncontrolling interests, changes in overdraft balances, and principal payments for finance leases."
+        },
+        {
+          "page": 62,
+          "section": "Financial condition:",
+          "content_type": "text",
+          "text": "Refer to the section entitled Financial Condition and Liquidity later in MD&A for a discussion of items impacting cash flows.\n\nIn November 2018, 3M's Board of Directors replaced the Company's February 2016 repurchase program with a new repurchase program. This new program authorizes the repurchase of up to $10 billion of 3M's outstanding common stock, with no pre-established end date. In the first six months of 2023, the Company purchased $29 million of its own stock, compared to $773 million of stock purchases in the first six months of 2022. As of June 30, 2023, approximately $4.2 billion remained available under the authorization. In February 2023, 3M's Board of Directors declared a first-quarter 2023 dividend of $1.50 per share, an increase of 1 percent. This marked the 65th consecutive year of dividend increases for 3M. In May 2023, 3M's Board of Directors declared a second-quarter 2023 dividend of $1.50 per share."
+        },
+        {
+          "page": 71,
+          "section": "Balance Sheet:",
+          "content_type": "text",
+          "text": "Balance Sheet:\n\n3M's strong balance sheet and liquidity provide the Company with significant flexibility to fund its numerous opportunities going forward. The Company will continue to invest in its operations to drive growth, including continual review of acquisition opportunities.\n\nThe Company uses working capital measures that place emphasis and focus on certain working capital assets, such as accounts receivable and inventory activity."
+        },
+        {
+          "page": 83,
+          "section": "Risks Related to Financial and Capital Markets and Tax Matters",
+          "content_type": "text",
+          "text": "* Change in the Company's credit ratings could increase cost of funding.\n\nThe Company's credit ratings are important to 3M's cost of capital. The major rating agencies routinely evaluate the Company's credit profile and assign debt ratings to 3M. This evaluation is based on a number of factors, which include financial strength, business and financial risk, as well as transparency with rating agencies and timeliness of financial reporting. The Company's credit ratings have served to lower 3M's borrowing costs and facilitate access to a variety of lenders. As of June 2023, 3M has a credit rating of A2, negative outlook from Moody's Investors Service, and a credit rating of A-, CreditWatch negative from S&P Global Ratings. Moody's Investor Service downgraded the Company's credit rating from A1 to A2, and S&P Global Ratings downgraded the Company's credit rating from A to A- (and downgraded the Company's short-term credit rating from A-2 to A-1), in connection with the Company's announcement of the Settlement. The addition of further leverage to the Company's capital structure could impact 3M's credit ratings in the future. Failure to maintain strong investment grade ratings and furthe"
+        },
+        {
+          "page": 70,
+          "section": "Total debt:",
+          "content_type": "text",
+          "text": "In July 2017, the United Kingdom's Financial Conduct Authority announced that it would no longer require banks to submit rates for the London InterBank Offered Rate (\"LIBOR\") after 2021. In November 2020, the ICE Benchmark Administration (IBA), LIBOR's administrator, proposed extending the publication of USD LIBOR through June 2023. Subsequently, in March of 2021, IBA ceased publication of certain LIBOR rates after December 31, 2021. USD LIBOR rates that did not cease on December 31, 2021 will continue to be published through June 30, 2023, and certain USD LIBOR rates subject to a synthetic methodology will continue to be published until September 2024. The Company anticipates its debt securities, bank facilities, and derivative instruments that previously utilized LIBOR as the reference rate will transition to the Secured Overnight Financing Rate, or SOFR, as a reference rate as necessary.\n\nEffective February 8, 2023, the Company updated its \"well-known seasoned issuer\" (WKSI) shelf registration statement, which registers an indeterminate amount of debt or equity securities for future issuance and sale. This replaced 3M's previous shelf registration dated February 10, 2020. In May"
+        },
+        {
+          "page": 70,
+          "section": "Total debt:",
+          "content_type": "text",
+          "text": "Total debt:\n\nThe strength of 3M's credit profile and significant ongoing cash flows provide 3M proven access to capital markets. Additionally, the Company's debt maturity profile is staggered to help ensure refinancing needs in any given year are reasonable in proportion to the total portfolio. As of June 2023, 3M has a credit rating of A2, negative outlook from Moody's Investors Service, and a credit rating of A-, CreditWatch negative from S&P Global Ratings.\n\nThe Company's total debt at June 30, 2023 was consistent when compared to December 31, 2022 as maturities of $1.8 billion of fixed-rate notes were offset by issuances of commercial paper of $1.8 billion. For discussion of repayments of and proceeds from debt refer to the following Cash Flows from Financing Activities section."
+        },
+        {
+          "page": 54,
+          "section": "OVERVIEW",
+          "content_type": "text",
+          "text": "OVERVIEW\n\n3M is a diversified global manufacturer, technology innovator and marketer of a wide variety of products and services. Effective in the first quarter of 2023, 3M made the following changes:\n\nChanges in measure of segment operating performance and segment composition used by 3M's chief operating decision maker-impacting 3M's disclosed measure of segment profit/loss (business segment operating income (loss))-and realignment of 3M's Consumer business segment from four divisions to three divisions. See additional information in Note 15. 3M's disclosed disaggregated revenue was also updated as a result of these changes. See additional information in Note 2."
+        }
+      ],
+      "evidence_retrieved": true,
+      "citation_supported": true,
+      "answer_correct": true,
+      "judged_by": "automated judge (gemini-3.1-flash-lite)",
+      "judge_reason": "The candidate reaches the same conclusion as the reference and includes the correct fact regarding 65 consecutive years of dividend increases."
+    },
+    {
+      "question_id": "financebench_id_08286",
+      "split": "dev",
+      "doc_name": "AMAZON_2019_10K",
+      "company": "Amazon",
+      "question_type": "metrics-generated",
+      "question": "By drawing conclusions from the information stated only in the income statement, what is Amazon's FY2019 net income attributable to shareholders (in USD millions)?",
+      "expected_answer": "$11588.00",
+      "expected_evidence_pages": [
+        38
+      ],
+      "error": null,
+      "calculation": null,
+      "served_model": "gemini-3.5-flash-lite",
+      "latency_seconds": 6.65,
+      "generated_answer": "For the fiscal year ended December 31, 2019, Amazon's net income was $11,588 million.",
+      "retrieved_pages": [
+        1,
+        35,
+        38,
+        39,
+        45,
+        67,
+        72,
+        73
+      ],
+      "cited_pages": [
+        38
+      ],
+      "retrieved_passages": [
+        {
+          "page": 35,
+          "section": "INDEX TO CONSOLIDATED FINANCIAL STATEMENTS",
+          "content_type": "text",
+          "text": "The Board of Directors and Shareholders Amazon.com, Inc."
+        },
+        {
+          "page": 72,
+          "section": "Report of Independent Registered Public Accounting Firm",
+          "content_type": "text",
+          "text": "Report of Independent Registered Public Accounting Firm\n\nThe Board of Directors and Shareholders Amazon.com, Inc."
+        },
+        {
+          "page": 67,
+          "section": "AWS",
+          "content_type": "text",
+          "text": "The AWS segment consists of amounts earned from global sales of compute, storage, database, and other service offerings for start-ups, enterprises, government agencies, and academic institutions.\n\nInformation on reportable segments and reconciliation to consolidated net income (loss) is as follows (in millions):"
+        },
+        {
+          "page": 1,
+          "section": "DOCUMENTS INCORPORATED BY REFERENCE",
+          "content_type": "text",
+          "text": "DOCUMENTS INCORPORATED BY REFERENCE\n\nThe information required by Part III of this Report, to the extent not set forth herein, is incorporated herein by reference from the registrant's definitive proxy statement relating to the Annual Meeting of Shareholders to be held in 2020, which definitive proxy statement shall be filed with the Securities and Exchange Commission within 120 days after the end of the fiscal year to which this Report relates.\n\nCommission File No. 000-22513"
+        },
+        {
+          "page": 38,
+          "section": "(in millions, except per share data)",
+          "content_type": "table",
+          "text": "(in millions, except per share data)\n\n|                                                                    | Year Ended December 31, - 2017   | Year Ended December 31, - 2018   | Year Ended December 31, - 2019   |\n|--------------------------------------------------------------------|----------------------------------|----------------------------------|----------------------------------|\n| Net product sales                                                  | $ 118,573                        | $ 141,915                        | $ 160,408                        |\n| Net service sales                                                  | 59,293                           | 90,972                           | 120,114                          |\n| Total net sales                                                    | 177,866                          | 232,887                          | 280,522                          |\n| Operating expenses:                                                |                                  |                                  |                                  |\n| Cost of sales                                                      | 111,934                          | "
+        },
+        {
+          "page": 39,
+          "section": "(in millions)",
+          "content_type": "table",
+          "text": "(in millions)\n\n|                                                                                                                                                 | Year Ended December 31, - 2017   | Year Ended December 31, - 2018   | Year Ended December 31, - 2019   |\n|-------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------|----------------------------------|----------------------------------|\n| Net income                                                                                                                                      | $ 3,033                          | $ 10,073                         | $ 11,588                         |\n| Other comprehensive income (loss):                                                                                                              |                                  |                                  |                                  |\n| Net change in foreign currency translation adjustments:                                                                                         |                          "
+        },
+        {
+          "page": 45,
+          "section": "Other Income (Expense), Net",
+          "content_type": "text",
+          "text": "Other Income (Expense), Net\n\nOther income (expense), net, consists primarily of adjustments to and gains on equity securities of $18 million, $145 million, and $231 million in 2017, 2018, and 2019, equity warrant valuation gains (losses) of $109 million, $(131) million, and $11 million in 2017, 2018, and 2019, and foreign currency gains (losses) of $247 million, $(206) million, and $(20) million in 2017, 2018, and 2019."
+        },
+        {
+          "page": 73,
+          "section": "Item 13. Certain Relationships and Related Transactions, and Director Independence",
+          "content_type": "text",
+          "text": "Item 13. Certain Relationships and Related Transactions, and Director Independence\n\nInformation required by Item 13 of Part III is included in our Proxy Statement relating to our 2020 Annual Meeting of Shareholders and is incorporated herein by reference."
+        }
+      ],
+      "evidence_retrieved": true,
+      "citation_supported": true,
+      "answer_correct": true,
+      "judged_by": "rule",
+      "judge_reason": "Figures compared after unit conversion, within 1%."
+    },
+    {
+      "question_id": "financebench_id_04209",
+      "split": "dev",
+      "doc_name": "COSTCO_2021_10K",
+      "company": "Costco",
+      "question_type": "metrics-generated",
+      "question": "Using only the information within the balance sheet, how much total assets did Costco have at the end of FY2021? Answer in USD millions.",
+      "expected_answer": "$59268.00",
+      "expected_evidence_pages": [
+        38
+      ],
+      "error": null,
+      "calculation": null,
+      "served_model": "gemini-3.5-flash-lite",
+      "latency_seconds": 2.22,
+      "generated_answer": "At the end of FY2021 (August 29, 2021), Costco had total assets of $59,268 million.",
+      "retrieved_pages": [
+        30,
+        38,
+        39,
+        45,
+        51,
+        58,
+        64
+      ],
+      "cited_pages": [
+        38
+      ],
+      "retrieved_passages": [
+        {
+          "page": 39,
+          "section": "(amounts in millions)",
+          "content_type": "table",
+          "text": "(amounts in millions)\n\n|                                                                        | Common Stock - Shares (000's)   | Common Stock - Amount   | Additional Paid-in Capital   | Accumulated Other - Comprehensive Income (Loss)   | Retained Earnings   | Total Costco Stockholders' Equity   | Noncontrolling Interests   | Total Equity   |\n|------------------------------------------------------------------------|---------------------------------|-------------------------|------------------------------|---------------------------------------------------|---------------------|-------------------------------------|----------------------------|----------------|\n| BALANCE AT SEPTEMBER 2, 2018                                           | 438,189                         | $ 4                     | $ 6,107                      | $ (1,199)                                         | $ 7,887             | $ 12,799                            | $ 304                      | $ 13,103       |\n| Net income                                                             | -                               | -                       | -                            | -                                      "
+        },
+        {
+          "page": 38,
+          "section": "(amounts in millions, except par value and share data)",
+          "content_type": "table",
+          "text": "(amounts in millions, except par value and share data)\n\n|                                                                                                                        | August 29, 2021   | August 30, 2020   |\n|------------------------------------------------------------------------------------------------------------------------|-------------------|-------------------|\n| ASSETS                                                                                                                 |                   |                   |\n| CURRENT ASSETS                                                                                                         |                   |                   |\n| Cash and cash equivalents                                                                                              | $ 11,258          | $ 12,277          |\n| Merchandise inventories                                                                                                | 14,215            | 12,242            |\n| Other current assets                                                                                                   | 1,312             | 1,023             |\n| T"
+        },
+        {
+          "page": 64,
+          "section": "Note 12-Segment Reporting",
+          "content_type": "table",
+          "text": "The Company is principally engaged in the operation of membership warehouses through wholly owned subsidiaries in the U.S., Canada, Mexico, Japan, U.K., Korea, Australia, Spain, Iceland, France, and China and through a majority-owned subsidiary in Taiwan. Reportable segments are largely based on management's organization of the operating segments for operational decisions and assessments of financial performance, which considers geographic locations. The material accounting policies of the segments are as described in Note 1. Inter-segment net sales and expenses have been eliminated in computing total revenue and operating income. Certain operating expenses, predominantly stock-based compensation, incurred on behalf of the Company's Canadian and Other International operations, are included in the U.S. operations because those costs generally come under the responsibility of U.S. management.\n\nThe following table provides information for the Company's reportable segments:\n\n|                                     | United States Operations   | Canadian Operations   | Other International Operations   | Total     |\n|-------------------------------------|----------------------------|------"
+        },
+        {
+          "page": 51,
+          "section": "Assets and Liabilities Measured at Fair Value on a Recurring Basis",
+          "content_type": "text",
+          "text": "____________\n\n(1) At August 29, 2021, $12 cash and cash equivalents and $381 short-term investments are included in the accompanying consolidated balance sheets. At August 30, 2020, $60 cash and cash equivalents and $448 short-term investments are included in the consolidated balance sheets.\n\n(2) The asset and the liability values are included in other current assets and other current liabilities, respectively, in the consolidated balance sheets."
+        },
+        {
+          "page": 58,
+          "section": "Income Taxes",
+          "content_type": "table",
+          "text": "During 2019, the Company recognized net tax benefits of $123 related to the 2017 Tax Act. This benefit included $105 related to U.S. taxation of deemed foreign dividends, partially offset by losses of current year foreign tax credits.\n\nThe Company recognized total net tax benefits of $163, $81 and $221 in 2021, 2020 and 2019, respectively. These include benefits of $75, $77 and $59, respectively, related to the stock-based compensation accounting standard adopted in 2018, in addition to the impacts of the 2017 Tax Act noted above. During 2021, there was a net tax benefit of $70 related to the portion of the special dividend paid through our 401(k) plan.\n\nThe components of the deferred tax assets (liabilities) are as follows:\n\n|                                     | 2021    | 2020    |\n|-------------------------------------|---------|---------|\n| Deferred tax assets:                |         |         |\n| Equity compensation                 | $ 72    | $ 80    |\n| Deferred income/membership fees     | 161     | 144     |\n| Foreign tax credit carry forward    | 146     | 101     |\n| Operating lease liabilities         | 769     | 832     |\n| Accrued liabilities and reserves    | 681 "
+        },
+        {
+          "page": 45,
+          "section": "Goodwill and Acquired Intangible Assets",
+          "content_type": "table",
+          "text": "Goodwill and Acquired Intangible Assets\n\nGoodwill represents the excess of acquisition cost over the fair value of the net assets acquired and is not subject to amortization. The Company reviews goodwill annually in the fourth quarter for impairment or when circumstances indicate carrying value may exceed the fair value. This evaluation is performed at the reporting unit level. If a qualitative assessment indicates that it is more likely than not that the fair value is less than carrying value, a quantitative analysis is completed using either the income or market approach, or a combination of both. The income approach estimates fair value based on expected discounted future cash flows, while the market approach uses comparable public companies and transactions to develop metrics to be applied to historical and expected future operating results.\n\nGoodwill is included in other long-term assets in the consolidated balance sheets. The following table summarizes goodwill by reportable segment:\n\n|                                               | United States Operations   | Canadian Operations   | Other International Operations   | Total   |\n|---------------------------------------------"
+        },
+        {
+          "page": 30,
+          "section": "Off-Balance Sheet Arrangements",
+          "content_type": "text",
+          "text": "Off-Balance Sheet Arrangements\n\nIn the opinion of management, we have no off-balance sheet arrangements that have had or are reasonably likely to have a material current or future effect on our financial condition or financial statements."
+        },
+        {
+          "page": 51,
+          "section": "Assets and Liabilities Measured at Fair Value on a Recurring Basis",
+          "content_type": "table",
+          "text": "Assets and Liabilities Measured at Fair Value on a Recurring Basis\n\nThe table below presents information regarding the Company's financial assets and financial liabilities that are measured at fair value on a recurring basis and indicate the level within the hierarchy reflecting the valuation techniques utilized to determine such fair value.\n\n|                                                                 | Level 2 - 2021   | Level 2 - 2020   |\n|-----------------------------------------------------------------|------------------|------------------|\n| Investment in government and agency securities (1)              | $ 393            | $ 508            |\n| Forward foreign-exchange contracts, in asset position (2)       | 17               | 1                |\n| Forward foreign-exchange contracts, in (liability) position (2) | (2)              | (21)             |\n| Total                                                           | $ 408            | $ 488            |"
+        }
+      ],
+      "evidence_retrieved": true,
+      "citation_supported": true,
+      "answer_correct": true,
+      "judged_by": "rule",
+      "judge_reason": "Figures compared after unit conversion, within 1%."
+    },
+    {
+      "question_id": "financebench_id_03282",
+      "split": "dev",
+      "doc_name": "NETFLIX_2017_10K",
+      "company": "Netflix",
+      "question_type": "metrics-generated",
+      "question": "What is Netflix's year end FY2017 total current liabilities (in USD millions)? Base your judgments on the information provided primarily in the balance sheet.",
+      "expected_answer": "$5466.00",
+      "expected_evidence_pages": [
+        45
+      ],
+      "error": null,
+      "calculation": null,
+      "served_model": "gemini-3.5-flash-lite",
+      "latency_seconds": 3.8,
+      "generated_answer": "As of December 31, 2017, Netflix's total current liabilities were $5,466,312 thousand (or approximately $5,466.3 million).",
+      "retrieved_pages": [
+        19,
+        27,
+        30,
+        44,
+        45,
+        54,
+        60
+      ],
+      "cited_pages": [
+        45
+      ],
+      "retrieved_passages": [
+        {
+          "page": 45,
+          "section": "CONSOLIDATED BALANCE SHEETS (in thousands, except share and per share data)",
+          "content_type": "table",
+          "text": "CONSOLIDATED BALANCE SHEETS (in thousands, except share and per share data)\n\n|                                                                                                                                                                                                                                       | As of December 31, - 2017   | As of December 31, - 2016   |\n|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------|-----------------------------|\n| Assets                                                                                                                                                                                                                                |                             |                             |\n| Other current assets                                                                                                                                                                                                                  | 536,245"
+        },
+        {
+          "page": 44,
+          "section": "(in thousands)",
+          "content_type": "table",
+          "text": "(in thousands)\n\n|                                                                               | Year Ended December 31, - 2017   | Year Ended December 31, - 2016   | Year Ended December 31, - 2015   |\n|-------------------------------------------------------------------------------|----------------------------------|----------------------------------|----------------------------------|\n| Cash flows from operating activities:                                         |                                  |                                  |                                  |\n| Net income                                                                    | $ 558,929                        | $ 186,678                        | $ 122,641                        |\n| Adjustments to reconcile net income to net cash used in operating activities: |                                  |                                  |                                  |\n| Additions to streaming content assets                                         | (9,805,763)                      | (8,653,286)                      | (5,771,652)                      |\n| Amortization of DVD content assets                          "
+        },
+        {
+          "page": 54,
+          "section": "Streaming Content",
+          "content_type": "text",
+          "text": "Streaming Content\n\nAt December 31, 2017 , the Company had $17.7 billion of obligations comprised of $4.2 billion included in \"Current content liabilities\" and $3.3 billion of \"Non-current content liabilities\" on the Consolidated Balance Sheets and $10.2 billion of obligations that are not reflected on the Consolidated Balance Sheets as they did not yet meet the criteria for asset recognition.\n\nAt December 31, 2016 , the Company had $14.5 billion of obligations comprised of $3.6 billion included in \"Current content liabilities\" and $2.9 billion of \"Non-current content liabilities\" on the Consolidated Balance Sheets and $8.0 billion of obligations that are not reflected on the Consolidated Balance Sheets as they did not yet meet the criteria for asset recognition."
+        },
+        {
+          "page": 30,
+          "section": "Contractual Obligations",
+          "content_type": "text",
+          "text": "As of December 31, 2017 , streaming content obligations were comprised of $4.2 billion included in \"Current content liabilities\" and $3.3 billion of \"Noncurrent content liabilities\" on the Consolidated Balance Sheets and $10.2 billion of obligations that are not reflected on the Consolidated Balance Sheets as they did not then meet the criteria for recognition.\n\nStreaming content obligations increased $3.2 billion from $14.5 billion as of December 31, 2016 to $17.7 billion as of December 31, 2017 primarily due to multi-year commitments associated with the continued expansion of our exclusive and original programming."
+        },
+        {
+          "page": 54,
+          "section": "Streaming Content",
+          "content_type": "text",
+          "text": "At December 31, 2017 , the Company had $17.7 billion of obligations comprised of $4.2 billion included in \"Current content liabilities\" and $3.3 billion of \"Non-current content liabilities\" on the Consolidated Balance Sheets and $10.2 billion of obligations that are not reflected on the Consolidated Balance Sheets as they did not yet meet the criteria for asset recognition.\n\nAt December 31, 2016 , the Company had $14.5 billion of obligations comprised of $3.6 billion included in \"Current content liabilities\" and $2.9 billion of \"Non-current content liabilities\" on the Consolidated Balance Sheets and $8.0 billion of obligations that are not reflected on the Consolidated Balance Sheets as they did not yet meet the criteria for asset recognition.\n\nThe expected timing of payments for these streaming content obligations is as follows:"
+        },
+        {
+          "page": 19,
+          "section": "Consolidated Balance Sheets:",
+          "content_type": "table",
+          "text": "Consolidated Balance Sheets:\n\n|                                                   | As of December 31, - 2017 - (in thousands)   | As of December 31, - 2016 - (in thousands)   | As of December 31, - 2015 - (in thousands)   | As of December 31, - 2014 - (in thousands)   | As of December 31, - 2013 - (in thousands)   |\n|---------------------------------------------------|----------------------------------------------|----------------------------------------------|----------------------------------------------|----------------------------------------------|----------------------------------------------|\n| Cash, cash equivalents and short-term investments | $ 2,822,795                                  | $ 1,733,782                                  | $ 2,310,715                                  | $ 1,608,496                                  | $ 1,200,405                                  |\n| Total content assets, net                         | 14,681,989                                   | 11,000,808                                   | 7,218,815                                    | 4,939,460                                    | 3,838,364                                    |\n| Working capi"
+        },
+        {
+          "page": 27,
+          "section": "Year ended December 31, 2016 as compared to the year ended December 31, 2015",
+          "content_type": "text",
+          "text": "Year ended December 31, 2016 as compared to the year ended December 31, 2015\n\nInterest and other income (expense) increased primarily due to foreign exchange. In the year ended December 31, 2016 , the foreign exchange gain of $22.8 million was primarily driven by the remeasurement of significant content liabilities denominated in currencies other than functional currencies."
+        },
+        {
+          "page": 60,
+          "section": "9. Income Taxes",
+          "content_type": "text",
+          "text": "As of December 31, 2017 , the Company's net operating loss carryforwards for state tax return purposes was $80.9 million which expire in 2035 . As a result of the adoption of ASU 2016-09 in fiscal 2017, the Company recorded a cumulative effect adjustment to increase retained earnings by $43.6 million with a corresponding increase to deferred tax assets from stock-based compensation which had not been previously recognized.\n\nThe unrecognized tax benefits that are not expected to result in payment or receipt of cash within one year are classified as \"Other non-current liabilities\" and a reduction of deferred tax assets which is classified as \"Other non-current assets\" in the Consolidated Balance Sheets. As of December 31, 2017 , the total amount of gross unrecognized tax benefits was $42.9 million , of which $37.9 million , if recognized, would favorably impact the Company's effective tax rate. As of December 31, 2016 , the total amount of gross unrecognized tax benefits was $19.7 million , of which $17.0 million , if recognized, would favorably impact the Company's effective tax rate. The aggregate changes in the Company's total gross amount of unrecognized tax benefits are summariz"
+        }
+      ],
+      "evidence_retrieved": true,
+      "citation_supported": true,
+      "answer_correct": true,
+      "judged_by": "rule",
+      "judge_reason": "Figures compared after unit conversion, within 1%."
+    }
+  ]
+}
