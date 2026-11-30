@@ -5,6 +5,7 @@ __pycache__/
 *.py[cod]
 frontend/node_modules/
 frontend/dist/
+frontend/dist-pages/
 *.tsbuildinfo
 data/*.db
 data/reports/*
